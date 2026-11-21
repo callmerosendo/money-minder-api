@@ -1,114 +1,130 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# Money Minder API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+REST API for **Money Minder**, a personal-finance app. It tracks accounts, income and expenses, transfers, credit and debit cards, loans, savings goals, reminders, and reports.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Built with NestJS 12, Prisma 7, PostgreSQL, and Better Auth (Google/GitHub OAuth + email/password). Money is stored and returned as decimal values — never floating point.
 
-## Description
+## Tech stack
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- **NestJS 12** / TypeScript
+- **Prisma 7** with the `@prisma/adapter-pg` driver adapter
+- **PostgreSQL** (Better Auth tables are configured for Neon's `neon_auth` schema)
+- **Better Auth** for OAuth, sessions, and bearer tokens
+- **class-validator** / **class-transformer** for request validation
+- **Jest** + **Supertest** for unit and e2e tests
+- **oxlint** + **oxfmt** for linting and formatting
+- **Swagger** at `/api/docs`
 
-## Installation
+## Requirements
+
+- Node.js 26 (`.nvmrc`) — `package.json` requires `>=24.9.0`
+- pnpm (see `packageManager` in `package.json`)
+- A PostgreSQL database. The app expects the Better Auth tables (`user`, `session`, `account`, `verification`) in the `neon_auth` schema; a plain PostgreSQL database needs equivalent tables.
+
+## Getting started
 
 ```bash
-$ pnpm install
+pnpm install
 ```
 
-## Running the app
+Create a `.env` file (gitignored) with the variables below, then start the dev server:
 
 ```bash
-# development
-$ pnpm run start
-
-# watch mode
-$ pnpm run start:dev
-
-# production mode
-$ pnpm run start:prod
+pnpm run start:dev
 ```
 
-## Test
+The API listens on `http://localhost:7373` by default. Open `http://localhost:7373/api/docs` for Swagger.
+
+`pnpm install` runs `prisma generate` and installs the lefthook git hooks.
+
+## Environment variables
+
+| Variable                | Required   | Notes                                                                     |
+| ----------------------- | ---------- | ------------------------------------------------------------------------- |
+| `DATABASE_URL`          | Yes        | PostgreSQL connection string used by Prisma and Better Auth.              |
+| `BETTER_AUTH_SECRET`    | Yes        | At least 32 characters; the app fails at boot if it is missing/weak.      |
+| `BETTER_AUTH_URL`       | Production | Public API URL. Dev defaults to `http://localhost:7373`.                  |
+| `BETTER_AUTH_BASE_PATH` | No         | Defaults to `/api/v1/auth`.                                               |
+| `GOOGLE_CLIENT_ID`      | No         | Set together with `GOOGLE_CLIENT_SECRET`, or leave both unset.            |
+| `GOOGLE_CLIENT_SECRET`  | No         | Setting only one Google value throws at boot.                             |
+| `GITHUB_CLIENT_ID`      | No         | Set together with `GITHUB_CLIENT_SECRET`, or leave both unset.            |
+| `GITHUB_CLIENT_SECRET`  | No         | Setting only one GitHub value throws at boot.                             |
+| `FRONTEND_URL`          | No         | Added to CORS and trusted OAuth origins; also the default OAuth callback. |
+| `CORS_ORIGINS`          | No         | Comma-separated list added to the built-in CORS origins.                  |
+| `PORT`                  | No         | Defaults to `7373`. Render injects its own value.                         |
+| `TEST_TOKEN`            | No         | Enables the authenticated smoke tests in `test/app.e2e-spec.ts`.          |
+
+Example `.env`:
+
+```dotenv
+DATABASE_URL=postgresql://user:password@host:5432/database?sslmode=require
+BETTER_AUTH_SECRET=replace-with-at-least-32-characters
+BETTER_AUTH_URL=http://localhost:7373
+BETTER_AUTH_BASE_PATH=/api/v1/auth
+FRONTEND_URL=http://localhost:4200
+PORT=7373
+```
+
+For local OAuth, keep `BETTER_AUTH_URL` pointed at your local API and make sure the frontend origin is listed in `FRONTEND_URL` or `CORS_ORIGINS`.
+
+## Scripts
+
+| Script                | Description                                            |
+| --------------------- | ------------------------------------------------------ |
+| `pnpm run build`      | `prisma generate` + `nest build` (also the typecheck). |
+| `pnpm run start`      | Start the app.                                         |
+| `pnpm run start:dev`  | Start in watch mode.                                   |
+| `pnpm run start:prod` | Run the compiled app from `dist/`.                     |
+| `pnpm run lint`       | Lint with oxlint.                                      |
+| `pnpm run lint:fix`   | Lint and auto-fix.                                     |
+| `pnpm run fmt`        | Format with oxfmt (writes changes).                    |
+| `pnpm run fmt:check`  | Check formatting without writing.                      |
+| `pnpm run test`       | Run unit tests.                                        |
+| `pnpm run test:e2e`   | Run e2e tests.                                         |
+| `pnpm run test:cov`   | Run unit tests with coverage in `coverage/`.           |
+
+Run a single unit test with `pnpm run test -- users.service`, or one e2e file with `pnpm run test:e2e -- accounts`.
+
+## API overview
+
+- Base path: `/api/v1`
+- Unprefixed routes: `GET /hello`, `GET /ping`, `GET /health`, and Swagger at `GET /api/docs`
+- Protected by default: every `/api/v1/*` route except the auth handler, OAuth entry points, and `GET /api/v1/phrases/daily-phrase`
+- Authentication: `Authorization: Bearer <token>` or a Better Auth session cookie
+- OAuth entry points: `GET /api/v1/auth/google` and `GET /api/v1/auth/github`
+
+The full endpoint and ledger contract is in [`docs/BACKEND_API.md`](docs/BACKEND_API.md). Test conventions and known behavior quirks are in [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md).
+
+## Testing
 
 ```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
+pnpm run test
+pnpm run test:e2e
 ```
 
-## Authentication & Health Endpoint
+E2E tests boot the full `AppModule` in-process, so no separate dev server is needed, but they use the real database from `DATABASE_URL` and write/clean up rows. Point them at a development database, never production. E2E tests are not run in CI; run them locally when changing behavior they cover.
 
-This API uses **Better Auth** with OAuth (Google/GitHub) and email/password.
+## Project structure
 
-### Keep the free service awake 🏓
-
-The API provides a **public health endpoint** that you can ping periodically to prevent free tiers from idling:
-
-- `GET /api/v1/ping` → returns `"pong 🎾"` — **no authentication required**
-- `GET /api/v1/hello` → returns `"Hi there you fantastic person!"` — **no authentication required**
-
-Call these endpoints every few minutes (e.g., via a cron job, uptime robot, or your frontend scheduler) to keep the instance warm.
-
-### Protected vs Public Endpoints
-
-- **Protected**: All routes under `api/v1/` **except** `/hello` and `/ping` require authentication via Bearer token or session cookie.
-- **Public**: `GET /api/v1/hello` and `GET /api/v1/ping` are open — no auth needed.
-
-### OAuth Login
-
-| Provider | Endpoint                  |
-| -------- | ------------------------- |
-| Google   | `GET /api/v1/auth/google` |
-| GitHub   | `GET /api/v1/auth/github` |
-
-Callback URLs are handled automatically at `/api/v1/auth/callback/{provider}`.
-
-### Getting a Token
-
-After OAuth login, extract the `access_token` from the session/callback response and include it in the `Authorization` header:
-
-```http
-Authorization: Bearer <access_token>
+```
+src/
+  <feature>/          controller, service, DTOs, module
+  auth/               Better Auth setup, guard, controller
+  ledger/             movements, balances, ownership, ledger rules
+  common/             money helpers, DTOs, validators, decorators, config
+  middlewares/        global exception filter
+  app.module.ts       module registration and global providers
+  app.setup.ts        global prefix, validation pipe, exception filter
+  main.ts             bootstrap
+prisma/schema.prisma  database schema
+test/                 e2e specs
+docs/                 backend API guide and test plan
 ```
 
-The global `AuthGuard` validates sessions via Better Auth API or fallback to the `prisma.sessions` table.
+## Contributing
 
-### Current User
-
-Protected endpoints use the `@CurrentUser()` decorator to receive the authenticated user object (contains `id`, `name`, `email`, `avatar_url`, and OAuth provider info).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup, commit conventions, and the pre-PR checklist.
 
 ## License
 
-Nest is [MIT licensed](LICENSE).
+Private / UNLICENSED.
