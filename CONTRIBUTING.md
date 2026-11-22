@@ -91,4 +91,4 @@ pnpm exec prisma generate
 
 ## Reporting issues
 
-Open an issue at <https://github.com/Roosendo/money-minder-api/issues> with steps to reproduce and the expected behavior. Do not commit `.env` files, tokens, or other secrets.
+Open an issue at <https://github.com/callmerosendo/money-minder-api/issues> with steps to reproduce and the expected behavior. Do not commit `.env` files, tokens, or other secrets.
