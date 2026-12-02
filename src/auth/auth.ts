@@ -1,4 +1,5 @@
 import { betterAuth } from "better-auth";
+import { createAuthMiddleware } from "better-auth/api";
 import { bearer } from "better-auth/plugins/bearer";
 import { Pool } from "pg";
 
@@ -129,6 +130,22 @@ const createBetterAuth = () => {
       },
     },
     plugins: [bearer()],
+    hooks: {
+      // Cross-site OAuth redirects cannot rely on third-party cookies in Chrome
+      // to fetch the bearer token via `/get-session`. Append the new session
+      // token to the redirect URL fragment so the SPA can read it directly.
+      after: createAuthMiddleware(async (ctx) => {
+        if (!ctx.path.startsWith("/callback/")) return;
+
+        const token = ctx.context.newSession?.session?.token;
+        const location = ctx.context.responseHeaders?.get("location");
+        if (!token || !location) return;
+
+        const hashIndex = location.indexOf("#");
+        const baseLocation = hashIndex === -1 ? location : location.slice(0, hashIndex);
+        ctx.setHeader("location", `${baseLocation}#token=${encodeURIComponent(token)}`);
+      }),
+    },
   });
 };
 
