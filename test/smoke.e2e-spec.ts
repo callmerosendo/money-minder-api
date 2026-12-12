@@ -21,11 +21,17 @@ describe("PublicEndpoints (e2e)", () => {
     await app.close();
   });
 
+  describe("auth guard", () => {
+    it("rejects anonymous requests on a protected route", async () => {
+      await request(app.getHttpServer()).get("/api/v1/accounts").expect(401);
+    });
+  });
+
   describe("GET /hello", () => {
     it("should respond with 200 and a message", async () => {
       const res = await request(app.getHttpServer()).get("/hello").expect(200);
 
-      expect(res.text).toMatch("Hi there you fantastic person!");
+      expect(res.text).toBe("Hi there you fantastic person!");
     });
   });
 
@@ -52,10 +58,10 @@ describe("PublicEndpoints (e2e)", () => {
   });
 
   describe("GET /api/v1/auth/ok", () => {
-    it("verifies the Better Auth handler is reachable (skill: setup verification)", async () => {
+    it("verifies the Better Auth handler is reachable", async () => {
       const res = await request(app.getHttpServer()).get("/api/v1/auth/ok").expect(200);
 
-      // better-auth 1.7.18 responds `{ ok: true }` from the /ok route.
+      // responds `{ ok: true }` from the /ok route.
       expect(res.body).toMatchObject({ ok: true });
     });
   });
@@ -66,8 +72,6 @@ describe("PublicEndpoints (e2e)", () => {
         .get("/api/v1/phrases/daily-phrase")
         .expect(200);
 
-      if (res.text === "") return; // TODO
-
       expect(res.body).toEqual({
         phrase: expect.any(String),
         movie: expect.any(String),
@@ -75,15 +79,11 @@ describe("PublicEndpoints (e2e)", () => {
       });
     });
 
-    it("should return the same entry on a second call the same day", async () => {
-      const firstCall = await request(app.getHttpServer())
-        .get("/api/v1/phrases/daily-phrase")
-        .expect(200);
-      const secondCall = await request(app.getHttpServer())
-        .get("/api/v1/phrases/daily-phrase")
-        .expect(200);
+    it("returns a stable entry across calls", async () => {
+      const first = await request(app.getHttpServer()).get("/api/v1/phrases/daily-phrase");
+      const second = await request(app.getHttpServer()).get("/api/v1/phrases/daily-phrase");
 
-      expect(secondCall.body).toEqual(firstCall.body);
+      expect(second.body).toEqual(first.body);
     });
   });
 });

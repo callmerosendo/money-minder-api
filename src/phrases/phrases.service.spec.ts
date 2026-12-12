@@ -1,10 +1,12 @@
 import { Test } from "@nestjs/testing";
 import { PhrasesService } from "./phrases.service";
-import { PhrasesController } from "./phrases.controller";
 import { CACHE_MANAGER } from "@nestjs/cache-manager";
+import * as phrases from "../phrases.json";
 
-describe("PhrasesController", () => {
-  let phrasesController: PhrasesController;
+const DAY_IN_MS = 24 * 60 * 60 * 1000;
+
+describe("PhrasesService", () => {
+  let service: PhrasesService;
   const store = new Map<string, unknown>();
 
   const cacheMock = {
@@ -16,29 +18,44 @@ describe("PhrasesController", () => {
 
   beforeEach(async () => {
     store.clear();
+    jest.clearAllMocks();
+    // fixed date so the "phrase of the day" is deterministic (Jan 15, local time)
+    jest.useFakeTimers().setSystemTime(new Date(2026, 0, 15));
 
     const moduleRef = await Test.createTestingModule({
-      controllers: [PhrasesController],
       providers: [PhrasesService, { provide: CACHE_MANAGER, useValue: cacheMock }],
     }).compile();
 
-    phrasesController = moduleRef.get(PhrasesController);
+    service = moduleRef.get(PhrasesService);
   });
 
-  it("should match a well-formed entry", async () => {
-    const phrases = await phrasesController.getPhrases();
-
-    expect(phrases).toEqual({
-      phrase: expect.any(String),
-      movie: expect.any(String),
-      character: expect.any(String),
-    });
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
-  it("should return same entry twice", async () => {
-    const firstCall = await phrasesController.getPhrases();
-    const secondCall = await phrasesController.getPhrases();
+  it("picks the phrase by day of month", async () => {
+    const result = await service.getDailyPhrase();
 
-    expect(secondCall).toEqual(firstCall);
+    expect(result).toEqual(phrases[15 % phrases.length]);
+  });
+
+  it("caches the daily phrase and reuses it", async () => {
+    const first = await service.getDailyPhrase();
+    const setCallsAfterFirst = cacheMock.set.mock.calls.length;
+
+    const second = await service.getDailyPhrase();
+
+    expect(cacheMock.set).toHaveBeenCalledWith("daily_phrase_15", first, DAY_IN_MS);
+    expect(second).toEqual(first);
+    expect(cacheMock.set).toHaveBeenCalledTimes(setCallsAfterFirst); // no new writes
+  });
+
+  it("uses a new cache key when the day changes", async () => {
+    await service.getDailyPhrase();
+
+    jest.setSystemTime(new Date(2026, 0, 16));
+    await service.getDailyPhrase();
+
+    expect(cacheMock.set).toHaveBeenCalledWith("daily_phrase_16", expect.anything(), DAY_IN_MS);
   });
 });
