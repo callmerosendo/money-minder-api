@@ -39,11 +39,12 @@ const bootstrap = async () => {
     .setDescription("The Money Minder Financial REST API v1")
     .setVersion("1.0")
     .addBearerAuth()
-    .addTag("money-minder")
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup("api/docs", app, document);
+  SwaggerModule.setup("api/docs", app, document, {
+    jsonDocumentUrl: "api/docs-json",
+  });
 
   // CORS configuration — origins come from the loaded config (defaults +
   // FRONTEND_URL + CORS_ORIGINS env override).

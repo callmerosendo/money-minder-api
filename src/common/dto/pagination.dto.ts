@@ -1,13 +1,16 @@
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { Type } from "class-transformer";
 import { IsInt, IsOptional, Max, Min } from "class-validator";
 
 export class PaginationDto {
+  @ApiPropertyOptional({ default: 1, minimum: 1, example: 1 })
   @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(1)
   page: number = 1;
 
+  @ApiPropertyOptional({ default: 15, minimum: 1, maximum: 100, example: 15 })
   @IsOptional()
   @Type(() => Number)
   @IsInt()
@@ -22,4 +25,25 @@ export interface PaginatedResult<T> {
   page: number;
   pageSize: number;
   totalPages: number;
+}
+
+export function createPaginatedResponseDto<T>(ItemDto: new () => T, name: string) {
+  class PaginatedResponseDto implements PaginatedResult<T> {
+    @ApiProperty({ type: [ItemDto] })
+    items: T[];
+
+    @ApiProperty({ example: 42 })
+    total: number;
+
+    @ApiProperty({ example: 1 })
+    page: number;
+
+    @ApiProperty({ example: 15 })
+    pageSize: number;
+
+    @ApiProperty({ example: 3 })
+    totalPages: number;
+  }
+  Object.defineProperty(PaginatedResponseDto, "name", { value: name });
+  return PaginatedResponseDto;
 }

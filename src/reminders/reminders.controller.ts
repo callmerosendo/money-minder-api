@@ -1,9 +1,12 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, ParseUUIDPipe } from "@nestjs/common";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { CurrentUser } from "@/common/decorators/current-user.decorator";
 import type { users } from "@prisma/client";
 import { CreateReminderDto, UpdateReminderDto } from "./reminders.dto";
 import { RemindersService } from "./reminders.service";
 
+@ApiTags("reminders")
+@ApiBearerAuth()
 @Controller("reminders")
 export class RemindersController {
   constructor(private readonly remindersService: RemindersService) {}

@@ -1,4 +1,5 @@
 import { Controller, Get, Query } from "@nestjs/common";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { CurrentUser } from "@/common/decorators/current-user.decorator";
 import type { users } from "@prisma/client";
 import {
@@ -10,6 +11,8 @@ import {
 } from "./specials.dto";
 import { SpecialsService } from "./specials.service";
 
+@ApiTags("specials")
+@ApiBearerAuth()
 @Controller("specials")
 export class SpecialsController {
   constructor(private readonly specialsService: SpecialsService) {}

@@ -9,14 +9,22 @@ import {
   Query,
   ParseUUIDPipe,
 } from "@nestjs/common";
-import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from "@nestjs/swagger";
 import { CurrentUser } from "@/common/decorators/current-user.decorator";
 import type { users } from "@prisma/client";
 import {
   CreateTransactionDto,
   DeleteTransactionDto,
   GetTransactionsDto,
+  PaginatedTransactionResponseDto,
   ReverseTransactionDto,
+  TransactionResponseDto,
   UpdateTransactionDto,
 } from "./transactions.dto";
 import { TransactionsService } from "./transactions.service";
@@ -29,17 +37,22 @@ export class TransactionsController {
 
   @Post()
   @ApiOperation({ summary: "Create an income, expense or adjustment transaction" })
+  @ApiCreatedResponse({ type: TransactionResponseDto })
   async create(@CurrentUser() user: users, @Body() dto: CreateTransactionDto) {
     return this.transactionsService.create(user.id, dto);
   }
 
   @Get()
+  @ApiOkResponse({
+    type: PaginatedTransactionResponseDto,
+  })
   @ApiOperation({ summary: "List transactions with filters and pagination" })
   async list(@CurrentUser() user: users, @Query() dto: GetTransactionsDto) {
     return this.transactionsService.list(user.id, dto);
   }
 
   @Get(":id")
+  @ApiOkResponse({ type: TransactionResponseDto })
   async getById(@CurrentUser() user: users, @Param("id", ParseUUIDPipe) id: string) {
     return this.transactionsService.getById(user.id, id);
   }
