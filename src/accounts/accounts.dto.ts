@@ -1,3 +1,4 @@
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { Transform } from "class-transformer";
 import {
   IsBoolean,
@@ -9,7 +10,7 @@ import {
   MaxLength,
 } from "class-validator";
 import { account_type } from "@prisma/client";
-import { PaginationDto } from "@/common/dto/pagination.dto";
+import { createPaginatedResponseDto, PaginationDto } from "@/common/dto/pagination.dto";
 import { IsMoney } from "@/common/validators/is-money.validator";
 
 const toStringValue = ({ value }: { value: unknown }) =>
@@ -88,11 +89,75 @@ export class GetBalanceRangeDto {
 }
 
 export class GetAccountHistoryDto extends PaginationDto {
+  @ApiPropertyOptional({ type: String, format: "date-time" })
   @IsDateString()
   @IsOptional()
   from?: string;
 
+  @ApiPropertyOptional({ type: String, format: "date-time" })
   @IsDateString()
   @IsOptional()
   to?: string;
 }
+
+export class AccountResponseDto {
+  @ApiProperty({ format: "uuid" })
+  id: string;
+
+  @ApiProperty({ format: "uuid" })
+  user_id: string;
+
+  @ApiProperty({ example: "Main Checking" })
+  name: string;
+
+  @ApiProperty({ enum: account_type })
+  type: account_type;
+
+  @ApiProperty({ example: "1250.00" })
+  balance: string;
+
+  @ApiProperty({ example: "0.00" })
+  opening_balance: string;
+
+  @ApiProperty({ type: String, format: "date-time", nullable: true })
+  opening_balance_date: Date | null;
+
+  @ApiProperty({ example: true })
+  is_active: boolean;
+
+  @ApiProperty({ type: String, format: "date-time" })
+  created_at: Date;
+}
+
+export class DailyBalanceResponseDto {
+  @ApiProperty({ example: "2026-01-15" })
+  date: string;
+
+  @ApiProperty({ example: "1250.00" })
+  balance: string;
+}
+
+export class AccountMovementResponseDto {
+  @ApiProperty({ format: "uuid" })
+  id: string;
+
+  @ApiProperty({ format: "uuid" })
+  account_id: string;
+
+  @ApiProperty({ format: "uuid", nullable: true })
+  transaction_id: string | null;
+
+  @ApiProperty({ example: "-25.50" })
+  amount: string;
+
+  @ApiProperty({ example: "1224.50" })
+  running_balance: string;
+
+  @ApiProperty({ type: String, format: "date-time" })
+  occurred_at: Date;
+}
+
+export const PaginatedAccountMovementResponseDto = createPaginatedResponseDto(
+  AccountMovementResponseDto,
+  "PaginatedAccountMovementResponseDto",
+);

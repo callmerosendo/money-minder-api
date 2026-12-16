@@ -1,9 +1,12 @@
 import { Body, Controller, Delete, Get, Param, Patch, Post, ParseUUIDPipe } from "@nestjs/common";
+import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { CurrentUser } from "@/common/decorators/current-user.decorator";
 import type { users } from "@prisma/client";
 import { AddPaymentDto, CreateLoanDto, EditLoanDto, EditPaymentDto } from "./loans.dto";
 import { LoansService } from "./loans.service";
 
+@ApiTags("loans")
+@ApiBearerAuth()
 @Controller("loans")
 export class LoansController {
   constructor(private readonly loansService: LoansService) {}

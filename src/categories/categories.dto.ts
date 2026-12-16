@@ -1,3 +1,4 @@
+import { ApiProperty } from "@nestjs/swagger";
 import { category_type } from "@prisma/client";
 import { IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
 
@@ -25,4 +26,18 @@ export class GetCategoriesDto {
   @IsEnum(category_type)
   @IsOptional()
   type?: category_type;
+}
+
+export class CategoryResponseDto {
+  @ApiProperty({ format: "uuid" })
+  id: string;
+
+  @ApiProperty({ type: String, format: "uuid", nullable: true })
+  user_id: string | null;
+
+  @ApiProperty({ example: "Groceries" })
+  name: string;
+
+  @ApiProperty({ enum: category_type })
+  type: category_type;
 }

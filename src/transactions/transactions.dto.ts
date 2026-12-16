@@ -11,16 +11,27 @@ import {
   ValidateIf,
 } from "class-validator";
 import { transaction_type } from "@prisma/client";
-import { PaginationDto } from "@/common/dto/pagination.dto";
+import { createPaginatedResponseDto, PaginationDto } from "@/common/dto/pagination.dto";
 import { IsMoney } from "@/common/validators/is-money.validator";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { CategoryResponseDto } from "@/categories/categories.dto";
 
 const toStringValue = ({ value }: { value: unknown }) =>
   value === undefined || value === null ? value : String(value);
 
 const toBoolean = ({ value }: { value: unknown }) => {
-  if (value === undefined || value === null || value === "") return value;
-  if (typeof value === "boolean") return value;
-  return value === "true" || value === "1";
+  if (value === undefined || value === null || value === "") {
+    return value;
+  }
+
+  if (typeof value === "boolean") {
+    return value;
+  }
+
+  if (value === "true" || value === "1") return true;
+  if (value === "false" || value === "0") return false;
+
+  return value;
 };
 
 export enum AdjustmentDirectionDto {
@@ -50,10 +61,18 @@ export class CreateTransactionDto {
   @MaxLength(500)
   description?: string;
 
+  @ApiPropertyOptional({
+    type: String,
+    format: "date-time",
+  })
   @IsDateString()
   @IsOptional()
   occurredAt?: string;
 
+  @ApiPropertyOptional({
+    enum: AdjustmentDirectionDto,
+    description: "Required when type is adjustment.",
+  })
   @ValidateIf((dto: CreateTransactionDto) => dto.type === "adjustment")
   @IsEnum(AdjustmentDirectionDto)
   direction?: AdjustmentDirectionDto;
@@ -73,6 +92,12 @@ export class UpdateTransactionDto {
    * UUID of the category to attach, or `null` to clear it. Omit to keep the
    * current value.
    */
+  @ApiPropertyOptional({
+    type: String,
+    format: "uuid",
+    nullable: true,
+    description: "UUID of the category, or null to clear it",
+  })
   @IsUUID()
   @IsOptional()
   categoryId?: string | null;
@@ -121,6 +146,31 @@ export class GetTransactionsDto extends PaginationDto {
   @IsOptional()
   includeReversed?: boolean = true;
 }
+
+export class TransactionResponseDto {
+  @ApiProperty({ format: "uuid" })
+  id: string;
+
+  @ApiProperty({ example: "25.50" })
+  amount: string;
+
+  @ApiProperty({ enum: NON_TRANSFER_TYPES })
+  type: string;
+
+  @ApiProperty({ format: "uuid" })
+  accountId: string;
+
+  @ApiProperty({ type: () => CategoryResponseDto, nullable: true })
+  category: CategoryResponseDto | null;
+
+  @ApiProperty({ type: String, format: "date-time" })
+  occurredAt: string;
+}
+
+export const PaginatedTransactionResponseDto = createPaginatedResponseDto(
+  TransactionResponseDto,
+  "PaginatedTransactionResponseDto",
+);
 
 export class ReverseTransactionDto {
   @IsDateString()

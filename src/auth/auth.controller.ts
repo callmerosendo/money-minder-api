@@ -1,38 +1,65 @@
 import { All, Controller, Get, Req, Res } from "@nestjs/common";
+import {
+  ApiBearerAuth,
+  ApiExcludeEndpoint,
+  ApiOkResponse,
+  ApiProperty,
+  ApiTags,
+} from "@nestjs/swagger";
 import { isAPIError } from "better-auth/api";
 import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
 import type { Request, Response } from "express";
 import { CurrentUser } from "@/common/decorators/current-user.decorator";
 import { Public } from "@/common/decorators/public.decorator";
+import { UserResponseDto } from "@/users/users.dto";
 import type { users } from "@prisma/client";
 import { getBetterAuthInstance } from "./auth";
 import { AuthService } from "./auth.service";
 
 type OAuthProvider = "google" | "github";
 
+export class OAuthAccountDto {
+  @ApiProperty({ example: "google" })
+  provider: string;
+
+  @ApiProperty({ example: "1234567890" })
+  provider_user_id: string;
+}
+
+export class AuthProfileResponseDto extends UserResponseDto {
+  @ApiProperty({ type: [OAuthAccountDto] })
+  oauth_accounts: OAuthAccountDto[];
+}
+
+@ApiTags("Auth")
 @Controller("auth")
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
+  @ApiBearerAuth()
   @Get("me")
+  @ApiOkResponse({ type: AuthProfileResponseDto })
   async getMe(@CurrentUser() user: users) {
     return this.authService.getProfile(user.id);
   }
 
   @Public()
   @Get("google")
+  @ApiOkResponse({ description: "Redirects to Google OAuth consent screen" })
   async google(@Req() req: Request, @Res() res: Response) {
     return this.startOAuth("google", req, res);
   }
 
   @Public()
   @Get("github")
+  @ApiOkResponse({ description: "Redirects to GitHub OAuth consent screen" })
   async github(@Req() req: Request, @Res() res: Response) {
     return this.startOAuth("github", req, res);
   }
 
   @Public()
   @All("*")
+  @ApiExcludeEndpoint()
   async handleBetterAuth(@Req() req: Request, @Res() res: Response) {
     const auth = getBetterAuthInstance();
     return toNodeHandler(auth)(req, res);
