@@ -28,7 +28,7 @@ import { CategoriesService } from "./categories.service";
 
 class DeleteCategoryResponseDto {
   @ApiProperty({ example: true })
-  deleted: boolean;
+  deleted: boolean = false;
 }
 
 @ApiTags("Categories")

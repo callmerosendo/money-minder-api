@@ -106,7 +106,7 @@ describe("CreditCardsService", () => {
       prisma.accounts.findFirst.mockResolvedValue({ id: "bank1", type: "bank", is_active: true });
       prisma.accounts.create.mockResolvedValue({ id: "cc1" });
       prisma.credit_card_details.create.mockResolvedValue({});
-      jest.spyOn(service, "getById").mockResolvedValue({ id: "cc1" } as any);
+      const getByIdSpy = jest.spyOn(service, "getById").mockResolvedValue({ id: "cc1" } as any);
 
       const result = await service.create("u1", {
         ...validDto,
@@ -130,7 +130,7 @@ describe("CreditCardsService", () => {
       });
       expect(detailArg.data.credit_limit.toString()).toBe("5000");
 
-      expect(service.getById).toHaveBeenCalledWith("u1", "cc1");
+      expect(getByIdSpy).toHaveBeenCalledWith("u1", "cc1");
       expect(result).toEqual({ id: "cc1" });
     });
   });

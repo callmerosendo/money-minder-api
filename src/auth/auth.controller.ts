@@ -20,15 +20,15 @@ type OAuthProvider = "google" | "github";
 
 export class OAuthAccountDto {
   @ApiProperty({ example: "google" })
-  provider: string;
+  provider: string = "";
 
   @ApiProperty({ example: "1234567890" })
-  provider_user_id: string;
+  provider_user_id: string = "";
 }
 
 export class AuthProfileResponseDto extends UserResponseDto {
   @ApiProperty({ type: [OAuthAccountDto] })
-  oauth_accounts: OAuthAccountDto[];
+  oauth_accounts: OAuthAccountDto[] = [];
 }
 
 @ApiTags("Auth")

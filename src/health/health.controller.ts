@@ -5,7 +5,7 @@ import { SkipThrottle } from "@nestjs/throttler";
 
 export class HealthCheckResponseDto {
   @ApiProperty({ example: "ok" })
-  status: string;
+  status: string = "";
 }
 
 @ApiTags("Health")

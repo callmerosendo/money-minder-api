@@ -12,16 +12,16 @@ import {
 export class CreateLoanDto {
   @IsString()
   @IsNotEmpty()
-  name: string;
+  name: string = "";
 
   @IsEnum(loan_direction)
   @IsNotEmpty()
-  direction: loan_direction;
+  direction: loan_direction = "lent";
 
   @IsNumber()
   @IsNotEmpty()
   @Min(0.01)
-  principal: number;
+  principal: number = 1;
 
   @IsNumber()
   @IsOptional()
@@ -30,7 +30,7 @@ export class CreateLoanDto {
 
   @IsDateString()
   @IsNotEmpty()
-  startDate: string;
+  startDate: string = "";
 
   @IsDateString()
   @IsOptional()
@@ -77,7 +77,7 @@ export class AddPaymentDto {
   @IsNumber()
   @IsNotEmpty()
   @Min(0.01)
-  amount: number;
+  amount: number = 1;
 
   @IsDateString()
   @IsOptional()

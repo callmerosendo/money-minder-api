@@ -3,12 +3,12 @@ import { PaginationDto } from "@/common/dto/pagination.dto";
 
 export class CreateDebitCardDto {
   @IsUUID()
-  accountId: string;
+  accountId: string = "";
 
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  name: string;
+  name: string = "";
 
   @IsString()
   @IsOptional()

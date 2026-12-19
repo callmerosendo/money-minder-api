@@ -12,7 +12,7 @@ import {
 export class CreateReminderDto {
   @IsString()
   @IsNotEmpty()
-  title: string;
+  title: string = "";
 
   @IsNumber()
   @IsOptional()
@@ -21,7 +21,7 @@ export class CreateReminderDto {
 
   @IsDateString()
   @IsNotEmpty()
-  dueAt: string;
+  dueAt: string = "";
 
   @IsEnum(reminder_recurrence)
   @IsOptional()

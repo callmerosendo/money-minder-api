@@ -64,7 +64,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       message = "Invalid request data";
     } else {
       const err = exception as Error;
-      this.logger.error(`Unhandled exception: ${err?.message || exception}`, err?.stack);
+      this.logger.error(`Unhandled exception: ${err?.message || String(exception)}`, err?.stack);
     }
 
     response.status(status).json({

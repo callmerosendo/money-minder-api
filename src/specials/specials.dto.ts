@@ -6,13 +6,13 @@ export class FinancialSummaryMonthlyDto {
   @IsInt()
   @Min(1900)
   @Max(2100)
-  year: number;
+  year: number = 2025;
 
   @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(12)
-  month: number;
+  month: number = 2025;
 }
 
 export class FinancialSummaryYearlyDto {
@@ -20,7 +20,7 @@ export class FinancialSummaryYearlyDto {
   @IsInt()
   @Min(1900)
   @Max(2100)
-  year: number;
+  year: number = 2025;
 }
 
 export class CashFlowDto {
@@ -28,7 +28,7 @@ export class CashFlowDto {
   @IsInt()
   @Min(1900)
   @Max(2100)
-  year: number;
+  year: number = 2025;
 }
 
 export class CategoriesDto {
@@ -36,7 +36,7 @@ export class CategoriesDto {
   @IsInt()
   @Min(1900)
   @Max(2100)
-  year: number;
+  year: number = 2025;
 }
 
 export class RecentTransactionsDto {
@@ -44,5 +44,5 @@ export class RecentTransactionsDto {
   @IsInt()
   @Min(1900)
   @Max(2100)
-  year: number;
+  year: number = 2025;
 }
