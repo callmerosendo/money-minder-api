@@ -71,7 +71,7 @@ export class AuthGuard implements CanActivate {
       // BETTER_AUTH_SECRET) are distinguishable from "no session" in the logs.
       this.logger.warn(
         `Better auth session lookup failed, falling back to bearer token: ${
-          error instanceof Error ? error.message : error
+          error instanceof Error ? error.message : String(error)
         }`,
       );
     }

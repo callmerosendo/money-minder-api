@@ -13,8 +13,19 @@ import { account_type } from "@prisma/client";
 import { createPaginatedResponseDto, PaginationDto } from "@/common/dto/pagination.dto";
 import { IsMoney } from "@/common/validators/is-money.validator";
 
-const toStringValue = ({ value }: { value: unknown }) =>
-  value === undefined || value === null ? value : String(value);
+const toStringValue = ({ value }: { value: unknown }) => {
+  if (value === undefined || value === null) return value;
+
+  if (typeof value === "string") return value;
+
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") {
+    return String(value);
+  }
+
+  if (typeof value === "object") {
+    return JSON.stringify(value);
+  }
+};
 
 const toBoolean = ({ value }: { value: unknown }) => {
   if (value === undefined || value === null || value === "") return value;
@@ -26,7 +37,7 @@ export class CreateAccountDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  name: string;
+  name: string = "";
 
   @IsEnum(account_type)
   @IsOptional()
@@ -82,10 +93,10 @@ export class GetBalanceDto {
 
 export class GetBalanceRangeDto {
   @IsDateString()
-  from: string;
+  from: string = "";
 
   @IsDateString()
-  to: string;
+  to: string = "";
 }
 
 export class GetAccountHistoryDto extends PaginationDto {
@@ -102,59 +113,59 @@ export class GetAccountHistoryDto extends PaginationDto {
 
 export class AccountResponseDto {
   @ApiProperty({ format: "uuid" })
-  id: string;
+  id: string = "";
 
   @ApiProperty({ format: "uuid" })
-  user_id: string;
+  user_id: string = "";
 
   @ApiProperty({ example: "Main Checking" })
-  name: string;
+  name: string = "";
 
   @ApiProperty({ enum: account_type })
-  type: account_type;
+  type: account_type = "bank";
 
   @ApiProperty({ example: "1250.00" })
-  balance: string;
+  balance: string = "";
 
   @ApiProperty({ example: "0.00" })
-  opening_balance: string;
+  opening_balance: string = "";
 
   @ApiProperty({ type: String, format: "date-time", nullable: true })
-  opening_balance_date: Date | null;
+  opening_balance_date: Date | null = null;
 
   @ApiProperty({ example: true })
-  is_active: boolean;
+  is_active: boolean = false;
 
   @ApiProperty({ type: String, format: "date-time" })
-  created_at: Date;
+  created_at: Date = new Date();
 }
 
 export class DailyBalanceResponseDto {
   @ApiProperty({ example: "2026-01-15" })
-  date: string;
+  date: string = "";
 
   @ApiProperty({ example: "1250.00" })
-  balance: string;
+  balance: string = "0.00";
 }
 
 export class AccountMovementResponseDto {
   @ApiProperty({ format: "uuid" })
-  id: string;
+  id: string = "";
 
   @ApiProperty({ format: "uuid" })
-  account_id: string;
+  account_id: string = "";
 
   @ApiProperty({ format: "uuid", nullable: true })
-  transaction_id: string | null;
+  transaction_id: string | null = null;
 
   @ApiProperty({ example: "-25.50" })
-  amount: string;
+  amount: string = "";
 
   @ApiProperty({ example: "1224.50" })
-  running_balance: string;
+  running_balance: string = "";
 
   @ApiProperty({ type: String, format: "date-time" })
-  occurred_at: Date;
+  occurred_at: Date = new Date();
 }
 
 export const PaginatedAccountMovementResponseDto = createPaginatedResponseDto(

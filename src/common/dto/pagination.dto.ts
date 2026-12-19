@@ -30,19 +30,19 @@ export interface PaginatedResult<T> {
 export function createPaginatedResponseDto<T>(ItemDto: new () => T, name: string) {
   class PaginatedResponseDto implements PaginatedResult<T> {
     @ApiProperty({ type: [ItemDto] })
-    items: T[];
+    items: T[] = [];
 
     @ApiProperty({ example: 42 })
-    total: number;
+    total: number = 1;
 
     @ApiProperty({ example: 1 })
-    page: number;
+    page: number = 1;
 
     @ApiProperty({ example: 15 })
-    pageSize: number;
+    pageSize: number = 1;
 
     @ApiProperty({ example: 3 })
-    totalPages: number;
+    totalPages: number = 1;
   }
   Object.defineProperty(PaginatedResponseDto, "name", { value: name });
   return PaginatedResponseDto;

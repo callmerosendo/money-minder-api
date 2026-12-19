@@ -11,8 +11,19 @@ import {
 import { PaginationDto } from "@/common/dto/pagination.dto";
 import { IsMoney } from "@/common/validators/is-money.validator";
 
-const toStringValue = ({ value }: { value: unknown }) =>
-  value === undefined || value === null ? value : String(value);
+const toStringValue = ({ value }: { value: unknown }) => {
+  if (value === undefined || value === null) return value;
+
+  if (typeof value === "string") return value;
+
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") {
+    return String(value);
+  }
+
+  if (typeof value === "object") {
+    return JSON.stringify(value);
+  }
+};
 
 const toBoolean = ({ value }: { value: unknown }) => {
   if (value === undefined || value === null || value === "") return value;
@@ -22,14 +33,14 @@ const toBoolean = ({ value }: { value: unknown }) => {
 
 export class CreateTransferDto {
   @IsUUID()
-  fromAccountId: string;
+  fromAccountId: string = "";
 
   @IsUUID()
-  toAccountId: string;
+  toAccountId: string = "";
 
   @Transform(toStringValue)
   @IsMoney({ positive: true })
-  amount: string;
+  amount: string = "";
 
   @Transform(toStringValue)
   @IsMoney({ allowZero: true })

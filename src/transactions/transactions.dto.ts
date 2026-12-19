@@ -16,8 +16,19 @@ import { IsMoney } from "@/common/validators/is-money.validator";
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { CategoryResponseDto } from "@/categories/categories.dto";
 
-const toStringValue = ({ value }: { value: unknown }) =>
-  value === undefined || value === null ? value : String(value);
+const toStringValue = ({ value }: { value: unknown }) => {
+  if (value === undefined || value === null) return value;
+
+  if (typeof value === "string") return value;
+
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") {
+    return String(value);
+  }
+
+  if (typeof value === "object") {
+    return JSON.stringify(value);
+  }
+};
 
 const toBoolean = ({ value }: { value: unknown }) => {
   if (value === undefined || value === null || value === "") {
@@ -43,14 +54,14 @@ const NON_TRANSFER_TYPES = ["income", "expense", "adjustment"] as const;
 
 export class CreateTransactionDto {
   @IsIn(NON_TRANSFER_TYPES)
-  type: (typeof NON_TRANSFER_TYPES)[number];
+  type: (typeof NON_TRANSFER_TYPES)[number] = "expense";
 
   @Transform(toStringValue)
   @IsMoney({ positive: true })
-  amount: string;
+  amount: string = "";
 
   @IsUUID()
-  accountId: string;
+  accountId: string = "";
 
   @IsUUID()
   @IsOptional()
@@ -149,22 +160,22 @@ export class GetTransactionsDto extends PaginationDto {
 
 export class TransactionResponseDto {
   @ApiProperty({ format: "uuid" })
-  id: string;
+  id: string = "";
 
   @ApiProperty({ example: "25.50" })
-  amount: string;
+  amount: string = "";
 
   @ApiProperty({ enum: NON_TRANSFER_TYPES })
-  type: string;
+  type: string = "";
 
   @ApiProperty({ format: "uuid" })
-  accountId: string;
+  accountId: string = "";
 
   @ApiProperty({ type: () => CategoryResponseDto, nullable: true })
-  category: CategoryResponseDto | null;
+  category: CategoryResponseDto | null = null;
 
   @ApiProperty({ type: String, format: "date-time" })
-  occurredAt: string;
+  occurredAt: string = "";
 }
 
 export const PaginatedTransactionResponseDto = createPaginatedResponseDto(

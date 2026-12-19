@@ -130,7 +130,7 @@ describe("CreditCardsService", () => {
       });
       expect(detailArg.data.credit_limit.toString()).toBe("5000");
 
-      expect(service.getById).toHaveBeenCalledWith("u1", "cc1");
+      expect(service.getById.bind(service)).toHaveBeenCalledWith("u1", "cc1");
       expect(result).toEqual({ id: "cc1" });
     });
   });

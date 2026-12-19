@@ -130,7 +130,7 @@ describe("RemindersService", () => {
       prisma.reminders.findFirst.mockResolvedValue({ id: "r1", user_id: "u1" });
       prisma.reminders.update.mockResolvedValue({ id: "r1" });
 
-      await service.updateReminder("u1", "r1", { amount: null, dueAt: "2026-04-01" });
+      await service.updateReminder("u1", "r1", { amount: undefined, dueAt: "2026-04-01" });
 
       expect(prisma.reminders.update).toHaveBeenCalledWith({
         where: { id: "r1" },

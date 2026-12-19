@@ -15,8 +15,19 @@ import {
 } from "class-validator";
 import { IsMoney } from "@/common/validators/is-money.validator";
 
-const toStringValue = ({ value }: { value: unknown }) =>
-  value === undefined || value === null ? value : String(value);
+const toStringValue = ({ value }: { value: unknown }) => {
+  if (value === undefined || value === null) return value;
+
+  if (typeof value === "string") return value;
+
+  if (typeof value === "number" || typeof value === "boolean" || typeof value === "bigint") {
+    return String(value);
+  }
+
+  if (typeof value === "object") {
+    return JSON.stringify(value);
+  }
+};
 
 const toBoolean = ({ value }: { value: unknown }) => {
   if (value === undefined || value === null || value === "") return value;
@@ -28,23 +39,23 @@ export class CreateCreditCardDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  name: string;
+  name: string = "";
 
   @Transform(toStringValue)
   @IsMoney({ positive: true })
-  creditLimit: string;
+  creditLimit: string = "";
 
   @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(31)
-  statementDay: number;
+  statementDay: number = 1;
 
   @Type(() => Number)
   @IsInt()
   @Min(1)
   @Max(31)
-  dueDay: number;
+  dueDay: number = 1;
 
   @IsString()
   @IsOptional()
@@ -120,11 +131,11 @@ export class GetCreditCardsDto {
 export class CreditCardPaymentDto {
   @IsUUID()
   @IsNotEmpty()
-  fromAccountId: string;
+  fromAccountId: string = "";
 
   @Transform(toStringValue)
   @IsMoney({ positive: true })
-  amount: string;
+  amount: string = "";
 
   @Transform(toStringValue)
   @IsMoney({ allowZero: true })

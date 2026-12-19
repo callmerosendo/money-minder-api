@@ -5,11 +5,11 @@ import { IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
 export class CreateCategoryDto {
   @IsString()
   @IsNotEmpty()
-  name: string;
+  name: string = "";
 
   @IsEnum(category_type)
   @IsNotEmpty()
-  type: category_type;
+  type: category_type = "expense";
 }
 
 export class UpdateCategoryDto {
@@ -30,14 +30,14 @@ export class GetCategoriesDto {
 
 export class CategoryResponseDto {
   @ApiProperty({ format: "uuid" })
-  id: string;
+  id: string = "";
 
   @ApiProperty({ type: String, format: "uuid", nullable: true })
-  user_id: string | null;
+  user_id: string | null = null;
 
   @ApiProperty({ example: "Groceries" })
-  name: string;
+  name: string = "";
 
   @ApiProperty({ enum: category_type })
-  type: category_type;
+  type: category_type = "expense";
 }

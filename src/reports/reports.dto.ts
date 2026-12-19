@@ -12,13 +12,13 @@ export class MonthlyReportDto {
   @IsInt()
   @Min(1)
   @Max(12)
-  month: number;
+  month: number = 1;
 
   @Type(() => Number)
   @IsInt()
   @Min(1900)
   @Max(2100)
-  year: number;
+  year: number = 2026;
 
   @Transform(toBoolean)
   @IsBoolean()
@@ -31,7 +31,7 @@ export class YearlyReportDto {
   @IsInt()
   @Min(1900)
   @Max(2100)
-  year: number;
+  year: number = 2026;
 
   @Transform(toBoolean)
   @IsBoolean()
@@ -41,10 +41,10 @@ export class YearlyReportDto {
 
 export class RangeReportDto {
   @IsDateString()
-  from: string;
+  from: string = "";
 
   @IsDateString()
-  to: string;
+  to: string = "";
 
   @Transform(toBoolean)
   @IsBoolean()
@@ -75,7 +75,7 @@ export class CashFlowReportDto {
   @IsInt()
   @Min(1900)
   @Max(2100)
-  year: number;
+  year: number = 2026;
 }
 
 export class MonthlySummariesReportDto {
@@ -83,7 +83,7 @@ export class MonthlySummariesReportDto {
   @IsInt()
   @Min(1900)
   @Max(2100)
-  year: number;
+  year: number = 2026;
 
   @Transform(toBoolean)
   @IsBoolean()

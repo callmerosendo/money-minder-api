@@ -3,12 +3,12 @@ import { IsDateString, IsNotEmpty, IsNumber, IsOptional, IsString, Min } from "c
 export class CreateSavingDto {
   @IsString()
   @IsNotEmpty()
-  name: string;
+  name: string = "";
 
   @IsNumber()
   @IsNotEmpty()
   @Min(0.01)
-  targetAmount: number;
+  targetAmount: number = 1;
 
   @IsNumber()
   @IsOptional()
