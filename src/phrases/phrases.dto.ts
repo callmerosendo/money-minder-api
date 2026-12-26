@@ -1,5 +1,12 @@
-export interface Quote {
-  phrase: string;
-  movie: string;
-  character: string;
+import { ApiProperty } from "@nestjs/swagger";
+
+export class Quote {
+  @ApiProperty()
+  phrase: string = "";
+
+  @ApiProperty()
+  movie: string = "";
+
+  @ApiProperty()
+  character: string = "";
 }

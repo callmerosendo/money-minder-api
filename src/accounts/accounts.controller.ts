@@ -14,9 +14,11 @@ import {
 import {
   ApiBearerAuth,
   ApiCreatedResponse,
+  ApiExtraModels,
   ApiOkResponse,
   ApiOperation,
   ApiTags,
+  getSchemaPath,
 } from "@nestjs/swagger";
 import { CurrentUser } from "@/common/decorators/current-user.decorator";
 import type { users } from "@prisma/client";
@@ -24,6 +26,7 @@ import {
   AccountResponseDto,
   CreateAccountDto,
   DailyBalanceResponseDto,
+  DeleteAccountResponseDto,
   GetAccountHistoryDto,
   GetAccountsDto,
   GetBalanceDto,
@@ -90,6 +93,15 @@ export class AccountsController {
   @Delete(":id")
   @ApiOperation({
     summary: "Archive an account by default; hard delete only with ?hard=true",
+  })
+  @ApiExtraModels(AccountResponseDto, DeleteAccountResponseDto)
+  @ApiOkResponse({
+    schema: {
+      oneOf: [
+        { $ref: getSchemaPath(AccountResponseDto) },
+        { $ref: getSchemaPath(DeleteAccountResponseDto) },
+      ],
+    },
   })
   async deleteAccount(
     @CurrentUser() user: users,

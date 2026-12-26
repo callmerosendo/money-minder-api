@@ -1,3 +1,4 @@
+import { ApiProperty } from "@nestjs/swagger";
 import { Transform, Type } from "class-transformer";
 import {
   IsBoolean,
@@ -150,4 +151,20 @@ export class CreditCardPaymentDto {
   @IsOptional()
   @MaxLength(500)
   description?: string;
+}
+
+export class ArchiveCreditCardResponseDto {
+  @ApiProperty({ example: true })
+  archived: boolean = true;
+
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
+}
+
+export class DeleteCreditCardResponseDto {
+  @ApiProperty({ example: true })
+  deleted: boolean = true;
+
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
 }

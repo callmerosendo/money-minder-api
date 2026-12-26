@@ -9,7 +9,19 @@ import {
   Query,
   ParseUUIDPipe,
 } from "@nestjs/common";
-import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
+import {
+  ApiBearerAuth,
+  ApiExtraModels,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+  getSchemaPath,
+} from "@nestjs/swagger";
+import { AccountMovementResponseDto } from "@/accounts/accounts.dto";
+import {
+  HardDeleteTransactionResponseDto,
+  TransactionResponseDto,
+} from "@/transactions/transactions.dto";
 import { CurrentUser } from "@/common/decorators/current-user.decorator";
 import type { users } from "@prisma/client";
 import {
@@ -49,6 +61,7 @@ export class TransfersController {
   }
 
   @Get(":transactionId/movements")
+  @ApiOkResponse({ type: [AccountMovementResponseDto] })
   async getMovements(
     @CurrentUser() user: users,
     @Param("transactionId", ParseUUIDPipe) transactionId: string,
@@ -68,6 +81,15 @@ export class TransfersController {
   @Delete(":transactionId")
   @ApiOperation({
     summary: "Reverse a transfer by default; hard delete only with ?hard=true",
+  })
+  @ApiExtraModels(TransactionResponseDto, HardDeleteTransactionResponseDto)
+  @ApiOkResponse({
+    schema: {
+      oneOf: [
+        { $ref: getSchemaPath(TransactionResponseDto) },
+        { $ref: getSchemaPath(HardDeleteTransactionResponseDto) },
+      ],
+    },
   })
   async remove(
     @CurrentUser() user: users,

@@ -24,7 +24,7 @@ export class PhrasesService {
    * cache key rolls over. Kept here rather than in the controller so all cache
    * handling for this feature lives in one place.
    */
-  async getDailyPhrase(): Promise<Quote | null> {
+  async getDailyPhrase(): Promise<Quote> {
     const today = new Date();
     const cacheKey = `daily_phrase_${today.getDate()}`;
 
@@ -32,7 +32,9 @@ export class PhrasesService {
     if (cachedPhrase) return cachedPhrase;
 
     const phrases = await this.getPhrases();
-    if (!phrases?.length) return null;
+    if (!phrases?.length) {
+      return { phrase: "", movie: "", character: "" };
+    }
 
     const dailyPhrase = phrases[today.getDate() % phrases.length];
 
