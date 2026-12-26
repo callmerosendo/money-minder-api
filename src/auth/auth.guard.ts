@@ -5,7 +5,6 @@ import {
   Logger,
   UnauthorizedException,
 } from "@nestjs/common";
-import { createHash } from "crypto";
 import { Reflector } from "@nestjs/core";
 import { fromNodeHeaders } from "better-auth/node";
 import { IS_PUBLIC_KEY } from "@/common/decorators/public.decorator";
@@ -32,14 +31,7 @@ export class AuthGuard implements CanActivate {
     }
 
     const request = context.switchToHttp().getRequest();
-    const authHeader = request.headers.authorization;
-    let token: string | undefined;
 
-    if (authHeader && authHeader.startsWith("Bearer ")) {
-      token = authHeader.substring(7).trim();
-    }
-
-    // 1. Try resolving via Better Auth session API
     try {
       const auth = getBetterAuthInstance();
       const session = await auth.api.getSession({
@@ -66,37 +58,13 @@ export class AuthGuard implements CanActivate {
         return true;
       }
     } catch (error) {
-      // Better auth session lookup failed or threw, fall through to direct
-      // token check. Logged so real failures (e.g. a DB outage, a missing
-      // BETTER_AUTH_SECRET) are distinguishable from "no session" in the logs.
       this.logger.warn(
-        `Better auth session lookup failed, falling back to bearer token: ${
+        `Better auth session lookup failed: ${
           error instanceof Error ? error.message : String(error)
         }`,
       );
     }
 
-    // 2. Fall back to the application sessions table. The table stores a hash of
-    // the bearer token, so hash the presented token before comparing it.
-    if (token) {
-      const tokenHash = createHash("sha256").update(token).digest("hex");
-      const sessionRecord = await this.prisma.sessions.findFirst({
-        where: {
-          token_hash: tokenHash,
-          expires_at: { gt: new Date() },
-        },
-        include: {
-          users: true,
-        },
-      });
-
-      if (sessionRecord && sessionRecord.users) {
-        request.user = sessionRecord.users;
-        request.session = sessionRecord;
-        return true;
-      }
-    }
-
-    throw new UnauthorizedException("Unauthorized: Valid session or Bearer token required");
+    throw new UnauthorizedException("Unauthorized: Valid session cookie required");
   }
 }

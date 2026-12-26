@@ -38,7 +38,7 @@ const bootstrap = async () => {
     .setTitle("Money Minder API")
     .setDescription("The Money Minder Financial REST API v1")
     .setVersion("1.0")
-    .addBearerAuth()
+    .addCookieAuth("money-minder.session_token")
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
@@ -53,8 +53,7 @@ const bootstrap = async () => {
   app.enableCors({
     origin: corsOrigins,
     methods: ["GET", "POST", "PATCH", "DELETE", "PUT", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization", "Cookie"],
-    exposedHeaders: ["set-auth-token"],
+    allowedHeaders: ["Content-Type", "Cookie"],
     optionsSuccessStatus: 204,
     credentials: true,
   });
