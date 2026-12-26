@@ -57,7 +57,7 @@
         },
         "security": [
           {
-            "bearer": []
+            "money-minder.session_token": []
           }
         ],
         "tags": ["Auth"]
@@ -626,6 +626,7 @@
             "required": true,
             "in": "query",
             "schema": {
+              "default": "",
               "type": "string"
             }
           },
@@ -634,6 +635,7 @@
             "required": true,
             "in": "query",
             "schema": {
+              "default": "",
               "type": "string"
             }
           }
@@ -1764,6 +1766,7 @@
             "schema": {
               "minimum": 1,
               "maximum": 12,
+              "default": 1,
               "type": "number"
             }
           },
@@ -1774,6 +1777,7 @@
             "schema": {
               "minimum": 1900,
               "maximum": 2100,
+              "default": 2026,
               "type": "number"
             }
           },
@@ -1812,6 +1816,7 @@
             "schema": {
               "minimum": 1900,
               "maximum": 2100,
+              "default": 2026,
               "type": "number"
             }
           },
@@ -1848,6 +1853,7 @@
             "required": true,
             "in": "query",
             "schema": {
+              "default": "",
               "type": "string"
             }
           },
@@ -1856,6 +1862,7 @@
             "required": true,
             "in": "query",
             "schema": {
+              "default": "",
               "type": "string"
             }
           },
@@ -1892,6 +1899,7 @@
             "required": true,
             "in": "query",
             "schema": {
+              "default": "",
               "type": "string"
             }
           },
@@ -1900,6 +1908,7 @@
             "required": true,
             "in": "query",
             "schema": {
+              "default": "",
               "type": "string"
             }
           },
@@ -1992,6 +2001,7 @@
             "schema": {
               "minimum": 1900,
               "maximum": 2100,
+              "default": 2026,
               "type": "number"
             }
           },
@@ -2060,14 +2070,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
+            "description": ""
           }
         },
         "security": [
@@ -2305,14 +2308,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
+            "description": ""
           }
         },
         "security": [
@@ -2438,14 +2434,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
+            "description": ""
           }
         },
         "security": [
@@ -2551,6 +2540,7 @@
             "schema": {
               "minimum": 1900,
               "maximum": 2100,
+              "default": 2025,
               "type": "number"
             }
           }
@@ -2579,6 +2569,7 @@
             "schema": {
               "minimum": 1900,
               "maximum": 2100,
+              "default": 2025,
               "type": "number"
             }
           },
@@ -2589,6 +2580,7 @@
             "schema": {
               "minimum": 1,
               "maximum": 12,
+              "default": 2025,
               "type": "number"
             }
           }
@@ -2617,6 +2609,7 @@
             "schema": {
               "minimum": 1900,
               "maximum": 2100,
+              "default": 2025,
               "type": "number"
             }
           }
@@ -2645,6 +2638,7 @@
             "schema": {
               "minimum": 1900,
               "maximum": 2100,
+              "default": 2025,
               "type": "number"
             }
           }
@@ -2673,6 +2667,7 @@
             "schema": {
               "minimum": 1900,
               "maximum": 2100,
+              "default": 2025,
               "type": "number"
             }
           }
@@ -2765,24 +2760,29 @@
         "properties": {
           "id": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "name": {
             "type": "string",
+            "default": "",
             "example": "Jane Doe"
           },
           "email": {
             "type": "string",
+            "default": "",
             "format": "email",
             "example": "jane@example.com"
           },
           "avatar_url": {
             "type": "string",
             "nullable": true,
+            "default": null,
             "example": "https://example.com/avatar.png"
           },
           "created_at": {
             "type": "string",
+            "default": "2026-12-26T01:53:32.228Z",
             "format": "date-time"
           },
           "oauth_accounts": {
@@ -2799,24 +2799,29 @@
         "properties": {
           "id": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "name": {
             "type": "string",
+            "default": "",
             "example": "Jane Doe"
           },
           "email": {
             "type": "string",
+            "default": "",
             "format": "email",
             "example": "jane@example.com"
           },
           "avatar_url": {
             "type": "string",
             "nullable": true,
+            "default": null,
             "example": "https://example.com/avatar.png"
           },
           "created_at": {
             "type": "string",
+            "default": "2026-12-26T01:53:32.232Z",
             "format": "date-time"
           }
         },
@@ -2838,18 +2843,22 @@
         "properties": {
           "id": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "user_id": {
             "type": "string",
             "nullable": true,
+            "default": null,
             "format": "uuid"
           },
           "name": {
             "type": "string",
+            "default": "",
             "example": "Groceries"
           },
           "type": {
+            "default": "expense",
             "enum": ["income", "expense"],
             "type": "string"
           }
@@ -2860,10 +2869,12 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "default": ""
           },
           "type": {
             "type": "string",
+            "default": "expense",
             "enum": ["income", "expense"]
           }
         },
@@ -2896,39 +2907,48 @@
         "properties": {
           "id": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "user_id": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "name": {
             "type": "string",
+            "default": "",
             "example": "Main Checking"
           },
           "type": {
+            "default": "bank",
             "enum": ["cash", "bank", "savings", "credit_card"],
             "type": "string"
           },
           "balance": {
             "type": "string",
+            "default": "",
             "example": "1250.00"
           },
           "opening_balance": {
             "type": "string",
+            "default": "",
             "example": "0.00"
           },
           "opening_balance_date": {
             "type": "string",
             "nullable": true,
+            "default": null,
             "format": "date-time"
           },
           "is_active": {
             "type": "boolean",
+            "default": false,
             "example": true
           },
           "created_at": {
             "type": "string",
+            "default": "2026-12-26T01:53:32.243Z",
             "format": "date-time"
           }
         },
@@ -2949,12 +2969,13 @@
         "properties": {
           "name": {
             "type": "string",
+            "default": "",
             "maxLength": 100
           },
           "type": {
             "type": "string",
             "default": "bank",
-            "enum": ["cash", "bank", "savings", "credit_card"]
+            "enum": ["savings", "cash", "bank", "credit_card"]
           },
           "openingBalance": {
             "type": "string",
@@ -2989,10 +3010,12 @@
         "properties": {
           "date": {
             "type": "string",
+            "default": "",
             "example": "2026-01-15"
           },
           "balance": {
             "type": "string",
+            "default": "0.00",
             "example": "1250.00"
           }
         },
@@ -3003,27 +3026,33 @@
         "properties": {
           "id": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "account_id": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "transaction_id": {
             "type": "string",
             "nullable": true,
+            "default": null,
             "format": "uuid"
           },
           "amount": {
             "type": "string",
+            "default": "",
             "example": "-25.50"
           },
           "running_balance": {
             "type": "string",
+            "default": "",
             "example": "1224.50"
           },
           "occurred_at": {
             "type": "string",
+            "default": "2026-12-26T01:53:32.253Z",
             "format": "date-time"
           }
         },
@@ -3040,6 +3069,7 @@
         "type": "object",
         "properties": {
           "items": {
+            "default": [],
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AccountMovementResponseDto"
@@ -3047,18 +3077,22 @@
           },
           "total": {
             "type": "number",
+            "default": 1,
             "example": 42
           },
           "page": {
             "type": "number",
+            "default": 1,
             "example": 1
           },
           "pageSize": {
             "type": "number",
+            "default": 1,
             "example": 15
           },
           "totalPages": {
             "type": "number",
+            "default": 1,
             "example": 3
           }
         },
@@ -3069,10 +3103,12 @@
         "properties": {
           "accountId": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "name": {
             "type": "string",
+            "default": "",
             "maxLength": 100
           },
           "last4": {
@@ -3104,18 +3140,22 @@
         "properties": {
           "name": {
             "type": "string",
+            "default": "",
             "maxLength": 100
           },
           "creditLimit": {
-            "type": "string"
+            "type": "string",
+            "default": ""
           },
           "statementDay": {
             "type": "number",
+            "default": 1,
             "minimum": 1,
             "maximum": 31
           },
           "dueDay": {
             "type": "number",
+            "default": 1,
             "minimum": 1,
             "maximum": 31
           },
@@ -3179,10 +3219,12 @@
         "properties": {
           "fromAccountId": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "amount": {
-            "type": "string"
+            "type": "string",
+            "default": ""
           },
           "fee": {
             "type": "string",
@@ -3203,14 +3245,17 @@
         "properties": {
           "fromAccountId": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "toAccountId": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "amount": {
-            "type": "string"
+            "type": "string",
+            "default": ""
           },
           "fee": {
             "type": "string",
@@ -3266,13 +3311,16 @@
           },
           "type": {
             "type": "string",
+            "default": "expense",
             "enum": ["income", "expense", "adjustment"]
           },
           "amount": {
-            "type": "string"
+            "type": "string",
+            "default": ""
           },
           "accountId": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "categoryId": {
@@ -3291,22 +3339,27 @@
         "properties": {
           "id": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "amount": {
             "type": "string",
+            "default": "",
             "example": "25.50"
           },
           "type": {
             "type": "string",
+            "default": "",
             "enum": ["income", "expense", "adjustment"]
           },
           "accountId": {
             "type": "string",
+            "default": "",
             "format": "uuid"
           },
           "category": {
             "nullable": true,
+            "default": null,
             "type": "object",
             "allOf": [
               {
@@ -3316,6 +3369,7 @@
           },
           "occurredAt": {
             "type": "string",
+            "default": "",
             "format": "date-time"
           }
         },
@@ -3325,6 +3379,7 @@
         "type": "object",
         "properties": {
           "items": {
+            "default": [],
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/TransactionResponseDto"
@@ -3332,18 +3387,22 @@
           },
           "total": {
             "type": "number",
+            "default": 1,
             "example": 42
           },
           "page": {
             "type": "number",
+            "default": 1,
             "example": 1
           },
           "pageSize": {
             "type": "number",
+            "default": 1,
             "example": 15
           },
           "totalPages": {
             "type": "number",
+            "default": 1,
             "example": 3
           }
         },
@@ -3390,14 +3449,17 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "default": ""
           },
           "direction": {
             "type": "string",
+            "default": "lent",
             "enum": ["borrowed", "lent"]
           },
           "principal": {
             "type": "number",
+            "default": 1,
             "minimum": 0.01
           },
           "interestRate": {
@@ -3406,7 +3468,8 @@
             "minimum": 0
           },
           "startDate": {
-            "type": "string"
+            "type": "string",
+            "default": ""
           },
           "dueDate": {
             "type": "string"
@@ -3454,6 +3517,7 @@
         "properties": {
           "amount": {
             "type": "number",
+            "default": 1,
             "minimum": 0.01
           },
           "paidAt": {
@@ -3484,14 +3548,16 @@
         "type": "object",
         "properties": {
           "title": {
-            "type": "string"
+            "type": "string",
+            "default": ""
           },
           "amount": {
             "type": "number",
             "minimum": 0
           },
           "dueAt": {
-            "type": "string"
+            "type": "string",
+            "default": ""
           },
           "recurrence": {
             "type": "string",
@@ -3501,7 +3567,7 @@
           "status": {
             "type": "string",
             "default": "pending",
-            "enum": ["pending", "done"]
+            "enum": ["done", "pending"]
           }
         },
         "required": ["title", "dueAt"]
@@ -3525,7 +3591,7 @@
           },
           "status": {
             "type": "string",
-            "enum": ["pending", "done"]
+            "enum": ["done", "pending"]
           }
         }
       },
@@ -3533,10 +3599,12 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "default": ""
           },
           "targetAmount": {
             "type": "number",
+            "default": 1,
             "minimum": 0.01
           },
           "currentAmount": {
