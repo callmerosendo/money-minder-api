@@ -195,3 +195,11 @@ export class DeleteTransactionDto {
   @IsOptional()
   hard?: boolean = false;
 }
+
+export class HardDeleteTransactionResponseDto {
+  @ApiProperty({ example: true })
+  deleted: boolean = true;
+
+  @ApiProperty({ format: "uuid" })
+  transactionId: string = "";
+}

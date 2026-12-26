@@ -172,3 +172,11 @@ export const PaginatedAccountMovementResponseDto = createPaginatedResponseDto(
   AccountMovementResponseDto,
   "PaginatedAccountMovementResponseDto",
 );
+
+export class DeleteAccountResponseDto {
+  @ApiProperty({ example: true })
+  deleted: boolean = true;
+
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
+}

@@ -1,6 +1,7 @@
 import { Controller, Get } from "@nestjs/common";
-import { ApiTags } from "@nestjs/swagger";
+import { ApiOkResponse, ApiTags } from "@nestjs/swagger";
 import { Public } from "@/common/decorators/public.decorator";
+import { Quote } from "./phrases.dto";
 import { PhrasesService } from "./phrases.service";
 import { SkipThrottle } from "@nestjs/throttler";
 
@@ -12,6 +13,7 @@ export class PhrasesController {
   @Public()
   @Get("daily-phrase")
   @SkipThrottle()
+  @ApiOkResponse({ type: Quote })
   async getPhrases() {
     return this.phrasesService.getDailyPhrase();
   }

@@ -11,12 +11,21 @@ import {
   Query,
   ParseUUIDPipe,
 } from "@nestjs/common";
-import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
+import {
+  ApiBearerAuth,
+  ApiExtraModels,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+  getSchemaPath,
+} from "@nestjs/swagger";
 import { CurrentUser } from "@/common/decorators/current-user.decorator";
 import type { users } from "@prisma/client";
 import {
+  ArchiveCreditCardResponseDto,
   CreateCreditCardDto,
   CreditCardPaymentDto,
+  DeleteCreditCardResponseDto,
   GetCreditCardsDto,
   UpdateCreditCardDto,
 } from "./credit-cards.dto";
@@ -88,6 +97,15 @@ export class CreditCardsController {
 
   @Delete(":accountId")
   @ApiOperation({ summary: "Archive a credit card; hard delete only with ?hard=true" })
+  @ApiExtraModels(ArchiveCreditCardResponseDto, DeleteCreditCardResponseDto)
+  @ApiOkResponse({
+    schema: {
+      oneOf: [
+        { $ref: getSchemaPath(ArchiveCreditCardResponseDto) },
+        { $ref: getSchemaPath(DeleteCreditCardResponseDto) },
+      ],
+    },
+  })
   async remove(
     @CurrentUser() user: users,
     @Param("accountId", ParseUUIDPipe) accountId: string,
