@@ -1,6 +1,6 @@
 import { All, Controller, Get, Req, Res } from "@nestjs/common";
 import {
-  ApiBearerAuth,
+  ApiCookieAuth,
   ApiExcludeEndpoint,
   ApiOkResponse,
   ApiProperty,
@@ -36,7 +36,7 @@ export class AuthProfileResponseDto extends UserResponseDto {
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @ApiBearerAuth()
+  @ApiCookieAuth("money-minder.session_token")
   @Get("me")
   @ApiOkResponse({ type: AuthProfileResponseDto })
   async getMe(@CurrentUser() user: users) {

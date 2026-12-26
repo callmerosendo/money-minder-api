@@ -1,6 +1,4 @@
 import { betterAuth } from "better-auth";
-import { createAuthMiddleware } from "better-auth/api";
-import { bearer } from "better-auth/plugins/bearer";
 import { Pool } from "pg";
 
 /**
@@ -81,7 +79,7 @@ const buildSocialProviders = (): Record<string, { clientId: string; clientSecret
 };
 
 const createBetterAuth = () => {
-  const connectionString = process.env.DATABASE_URL;
+  const connectionString = requireEnv("DATABASE_URL");
   const pool = new Pool({ connectionString });
   authPool = pool;
 
@@ -91,7 +89,11 @@ const createBetterAuth = () => {
     process.env.NODE_ENV === "production"
       ? requireEnv("BETTER_AUTH_URL")
       : process.env.BETTER_AUTH_URL || "http://localhost:7373";
-  const isSecure = baseURL.startsWith("https://");
+  if (process.env.NODE_ENV === "production" && !baseURL.startsWith("https://")) {
+    throw new Error("BETTER_AUTH_URL must use HTTPS in production.");
+  }
+
+  const isProduction = process.env.NODE_ENV === "production";
 
   return betterAuth({
     baseURL,
@@ -103,11 +105,18 @@ const createBetterAuth = () => {
     // while the application tables live in `public`. Kysely understands
     // schema-qualified table names, so the adapter can target them directly.
     user: { modelName: "neon_auth.user" },
-    session: { modelName: "neon_auth.session" },
+    session: {
+      modelName: "neon_auth.session",
+      expiresIn: 60 * 60 * 24 * 7,
+      updateAge: 60 * 60 * 24,
+      deferSessionRefresh: true,
+      freshAge: 0,
+    },
     account: { modelName: "neon_auth.account" },
     verification: { modelName: "neon_auth.verification" },
     socialProviders: buildSocialProviders(),
     advanced: {
+      cookiePrefix: "money-minder",
       database: {
         validateSchema: false,
         // The Neon-managed `neon_auth` tables use `uuid` primary keys, while
@@ -115,10 +124,21 @@ const createBetterAuth = () => {
         // inserts satisfy the column type.
         generateId: "uuid",
       },
-      useSecureCookies: isSecure,
-      // The SPA and the API are cross-site in production, so the session
-      // cookie must be sent with SameSite=None; Secure.
-      ...(isSecure ? { defaultCookieAttributes: { sameSite: "none" as const, secure: true } } : {}),
+      // Secure cookies are required in production (HTTPS) and for SameSite=None.
+      // Disabled in local HTTP dev so browsers accept the session cookie on localhost.
+      useSecureCookies: isProduction,
+      // TODO(custom-domain): Currently the frontend (Vercel) and API (Render) are
+      // deployed on different sites, so production requires SameSite=None; Secure.
+      // Some browsers (e.g. Safari) may still restrict third-party cookies.
+      // When custom domains under the same parent domain are configured
+      // (e.g. app.moneyminder.com & api.moneyminder.com), change sameSite to "lax"
+      // and, only if needed, enable crossSubDomainCookies.
+      defaultCookieAttributes: {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        path: "/",
+      },
       ipAddress: {
         // Render proxies through Cloudflare, which overwrites these headers
         // with the real client IP — they cannot be spoofed by the client.
@@ -128,23 +148,6 @@ const createBetterAuth = () => {
         // requests collapse into one shared rate-limit bucket per path.
         ipAddressHeaders: ["cf-connecting-ip", "true-client-ip", "x-forwarded-for"],
       },
-    },
-    plugins: [bearer()],
-    hooks: {
-      // Cross-site OAuth redirects cannot rely on third-party cookies in Chrome
-      // to fetch the bearer token via `/get-session`. Append the new session
-      // token to the redirect URL fragment so the SPA can read it directly.
-      after: createAuthMiddleware(async (ctx) => {
-        if (!ctx.path.startsWith("/callback/")) return;
-
-        const token = ctx.context.newSession?.session?.token;
-        const location = ctx.context.responseHeaders?.get("location");
-        if (!token || !location) return;
-
-        const hashIndex = location.indexOf("#");
-        const baseLocation = hashIndex === -1 ? location : location.slice(0, hashIndex);
-        ctx.setHeader("location", `${baseLocation}#token=${encodeURIComponent(token)}`);
-      }),
     },
   });
 };
