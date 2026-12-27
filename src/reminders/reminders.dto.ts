@@ -1,3 +1,4 @@
+import { ApiProperty } from "@nestjs/swagger";
 import { reminder_recurrence, reminder_status } from "@prisma/client";
 import {
   IsDateString,
@@ -53,4 +54,35 @@ export class UpdateReminderDto {
   @IsEnum(reminder_status)
   @IsOptional()
   status?: reminder_status;
+}
+
+export class ReminderResponseDto {
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
+
+  @ApiProperty({ format: "uuid" })
+  user_id: string = "";
+
+  @ApiProperty()
+  title: string = "";
+
+  @ApiProperty({ nullable: true, type: String, example: "50.00" })
+  amount: string | null = null;
+
+  @ApiProperty({ format: "date-time" })
+  due_at: string = "";
+
+  @ApiProperty({ enum: reminder_recurrence })
+  recurrence: reminder_recurrence = reminder_recurrence.none;
+
+  @ApiProperty({ enum: reminder_status })
+  status: reminder_status = reminder_status.pending;
+}
+
+export class DeleteReminderResponseDto {
+  @ApiProperty({ example: true })
+  deleted: boolean = true;
+
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
 }

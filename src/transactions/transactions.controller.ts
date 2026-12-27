@@ -71,6 +71,7 @@ export class TransactionsController {
 
   @Patch(":id")
   @ApiOperation({ summary: "Correct a transaction (recalculates its movements atomically)" })
+  @ApiOkResponse({ type: TransactionResponseDto })
   async update(
     @CurrentUser() user: users,
     @Param("id", ParseUUIDPipe) id: string,
@@ -102,6 +103,7 @@ export class TransactionsController {
 
   @Post(":id/reverse")
   @ApiOperation({ summary: "Create a compensating reversal transaction" })
+  @ApiCreatedResponse({ type: TransactionResponseDto })
   async reverse(
     @CurrentUser() user: users,
     @Param("id", ParseUUIDPipe) id: string,

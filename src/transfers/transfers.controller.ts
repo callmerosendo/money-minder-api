@@ -11,6 +11,7 @@ import {
 } from "@nestjs/common";
 import {
   ApiBearerAuth,
+  ApiCreatedResponse,
   ApiExtraModels,
   ApiOkResponse,
   ApiOperation,
@@ -28,7 +29,9 @@ import {
   CreateTransferDto,
   DeleteTransferDto,
   GetTransfersDto,
+  PaginatedTransferResponseDto,
   ReverseTransferDto,
+  TransferResponseDto,
   UpdateTransferDto,
 } from "./transfers.dto";
 import { TransfersService } from "./transfers.service";
@@ -43,16 +46,19 @@ export class TransfersController {
   @ApiOperation({
     summary: "Create a transfer; fees debit the source but are not income/expense transactions",
   })
+  @ApiCreatedResponse({ type: TransferResponseDto })
   async create(@CurrentUser() user: users, @Body() dto: CreateTransferDto) {
     return this.transfersService.create(user.id, dto);
   }
 
   @Get()
+  @ApiOkResponse({ type: PaginatedTransferResponseDto })
   async list(@CurrentUser() user: users, @Query() dto: GetTransfersDto) {
     return this.transfersService.list(user.id, dto);
   }
 
   @Get(":transactionId")
+  @ApiOkResponse({ type: TransferResponseDto })
   async getById(
     @CurrentUser() user: users,
     @Param("transactionId", ParseUUIDPipe) transactionId: string,
@@ -70,6 +76,7 @@ export class TransfersController {
   }
 
   @Patch(":transactionId")
+  @ApiOkResponse({ type: TransferResponseDto })
   async update(
     @CurrentUser() user: users,
     @Param("transactionId", ParseUUIDPipe) transactionId: string,
@@ -100,6 +107,7 @@ export class TransfersController {
   }
 
   @Post(":transactionId/reverse")
+  @ApiCreatedResponse({ type: TransactionResponseDto })
   async reverse(
     @CurrentUser() user: users,
     @Param("transactionId", ParseUUIDPipe) transactionId: string,

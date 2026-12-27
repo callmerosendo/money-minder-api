@@ -168,3 +168,96 @@ export class DeleteCreditCardResponseDto {
   @ApiProperty({ format: "uuid" })
   id: string = "";
 }
+
+export class CreditCardPaymentAccountSummaryDto {
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
+
+  @ApiProperty()
+  name: string = "";
+
+  @ApiProperty()
+  type: string = "bank";
+}
+
+export class CreditCardResponseDto {
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
+
+  @ApiProperty({ format: "uuid" })
+  accountId: string = "";
+
+  @ApiProperty({ nullable: true, type: String })
+  name: string | null = null;
+
+  @ApiProperty({ example: "credit_card" })
+  type: string = "credit_card";
+
+  @ApiProperty()
+  isActive: boolean = true;
+
+  @ApiProperty({ nullable: true, type: String })
+  last4: string | null = null;
+
+  @ApiProperty({ example: "0.00" })
+  creditLimit: string = "0.00";
+
+  @ApiProperty()
+  statementDay: number = 1;
+
+  @ApiProperty()
+  dueDay: number = 1;
+
+  @ApiProperty({ nullable: true, type: String, format: "uuid" })
+  paymentAccountId: string | null = null;
+
+  @ApiProperty({ nullable: true, type: CreditCardPaymentAccountSummaryDto })
+  paymentAccount: CreditCardPaymentAccountSummaryDto | null = null;
+
+  @ApiProperty({ example: "0.00" })
+  openingBalance: string = "0.00";
+
+  @ApiProperty({ nullable: true, type: String, format: "date-time" })
+  openingBalanceDate: string | null = null;
+
+  @ApiProperty({ example: "0.00" })
+  outstandingDebt: string = "0.00";
+
+  @ApiProperty({ example: "0.00" })
+  availableCredit: string = "0.00";
+}
+
+export class CreditCardPurchasesRangeItemResponseDto {
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
+
+  @ApiProperty()
+  name: string = "";
+
+  @ApiProperty()
+  statementDay: number = 1;
+
+  @ApiProperty()
+  dueDay: number = 1;
+
+  @ApiProperty({ example: "0.00" })
+  creditLimit: string = "0.00";
+
+  @ApiProperty({ example: "2026-01-01" })
+  startDate: string = "";
+
+  @ApiProperty({ example: "2026-01-31" })
+  endDate: string = "";
+
+  @ApiProperty({ example: "2026-02-15" })
+  dueDate: string = "";
+
+  @ApiProperty({ example: "0.00" })
+  totalSpent: string = "0.00";
+
+  @ApiProperty({ example: "0.00" })
+  outstandingDebt: string = "0.00";
+
+  @ApiProperty({ example: "0.00" })
+  availableCredit: string = "0.00";
+}
