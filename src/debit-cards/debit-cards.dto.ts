@@ -1,5 +1,6 @@
+import { ApiProperty } from "@nestjs/swagger";
 import { IsNotEmpty, IsOptional, IsString, IsUUID, Matches, MaxLength } from "class-validator";
-import { PaginationDto } from "@/common/dto/pagination.dto";
+import { createPaginatedResponseDto, PaginationDto } from "@/common/dto/pagination.dto";
 
 export class CreateDebitCardDto {
   @IsUUID()
@@ -36,4 +37,48 @@ export class GetDebitCardsDto extends PaginationDto {
   @IsUUID()
   @IsOptional()
   accountId?: string;
+}
+
+export class DebitCardAccountSummaryDto {
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
+
+  @ApiProperty()
+  name: string = "";
+
+  @ApiProperty()
+  type: string = "bank";
+}
+
+export class DebitCardResponseDto {
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
+
+  @ApiProperty()
+  name: string = "";
+
+  @ApiProperty({ nullable: true, type: String })
+  last4: string | null = null;
+
+  @ApiProperty({ format: "date-time" })
+  createdAt: string = "";
+
+  @ApiProperty({ nullable: true, type: DebitCardAccountSummaryDto })
+  account: DebitCardAccountSummaryDto | null = null;
+
+  @ApiProperty({ format: "uuid" })
+  accountId: string = "";
+}
+
+export const PaginatedDebitCardResponseDto = createPaginatedResponseDto(
+  DebitCardResponseDto,
+  "PaginatedDebitCardResponseDto",
+);
+
+export class DeleteDebitCardResponseDto {
+  @ApiProperty({ example: true })
+  deleted: boolean = true;
+
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
 }

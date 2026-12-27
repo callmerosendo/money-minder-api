@@ -762,7 +762,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DebitCardResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -810,7 +817,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedDebitCardResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -836,7 +850,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DebitCardResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -870,7 +891,14 @@
         },
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DebitCardResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -894,7 +922,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteDebitCardResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -921,7 +956,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditCardResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -947,7 +989,17 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CreditCardResponseDto"
+                  }
+                }
+              }
+            }
           }
         },
         "security": [
@@ -964,7 +1016,17 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CreditCardPurchasesRangeItemResponseDto"
+                  }
+                }
+              }
+            }
           }
         },
         "security": [
@@ -991,7 +1053,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditCardResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1025,7 +1094,14 @@
         },
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditCardResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1098,7 +1174,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditCardResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1125,7 +1208,17 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CreditCardPurchasesRangeItemResponseDto"
+                  }
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1161,7 +1254,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1189,7 +1289,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1264,7 +1371,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedTransferResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1290,7 +1404,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1324,7 +1445,14 @@
         },
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransferResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1444,7 +1572,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1655,7 +1790,14 @@
         },
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1777,7 +1919,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1827,7 +1976,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MonthlyReportResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1866,7 +2022,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YearlyReportResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1912,7 +2075,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RangeReportResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1958,7 +2128,17 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExpenseBreakdownItemResponseDto"
+                  }
+                }
+              }
+            }
           }
         },
         "security": [
@@ -1994,7 +2174,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountBalancesReportResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2012,7 +2199,14 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreditCardReportResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2061,7 +2255,17 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CashFlowItemResponseDto"
+                  }
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2089,7 +2293,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoanResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2104,7 +2315,17 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LoanResponseDto"
+                  }
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2130,7 +2351,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoanResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2164,7 +2392,14 @@
         },
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoanResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2188,7 +2423,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteLoanResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2224,7 +2466,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoanPaymentResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2268,7 +2517,14 @@
         },
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoanPaymentResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2300,7 +2556,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteLoanResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2327,7 +2590,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReminderResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2342,7 +2612,17 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReminderResponseDto"
+                  }
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2368,7 +2648,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReminderResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2402,7 +2689,14 @@
         },
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReminderResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2426,7 +2720,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteReminderResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2453,7 +2754,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavingResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2468,7 +2776,17 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SavingResponseDto"
+                  }
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2494,7 +2812,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavingResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2528,7 +2853,14 @@
         },
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavingResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2552,7 +2884,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteSavingResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2581,7 +2920,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialSummaryYearlyResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2621,7 +2967,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancialSummaryMonthlyResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2650,7 +3003,17 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CashFlowItemResponseDto"
+                  }
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2679,7 +3042,14 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YearlyCategoriesResponseDto"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2708,7 +3078,17 @@
         ],
         "responses": {
           "200": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RecentTransactionResponseDto"
+                  }
+                }
+              }
+            }
           }
         },
         "security": [
@@ -2816,7 +3196,7 @@
           },
           "created_at": {
             "type": "string",
-            "default": "2026-12-26T02:37:21.462Z",
+            "default": "2026-12-27T22:29:16.113Z",
             "format": "date-time"
           },
           "oauth_accounts": {
@@ -2855,7 +3235,7 @@
           },
           "created_at": {
             "type": "string",
-            "default": "2026-12-26T02:37:21.466Z",
+            "default": "2026-12-27T22:29:16.114Z",
             "format": "date-time"
           }
         },
@@ -2982,7 +3362,7 @@
           },
           "created_at": {
             "type": "string",
-            "default": "2026-12-26T02:37:21.477Z",
+            "default": "2026-12-27T22:29:16.119Z",
             "format": "date-time"
           }
         },
@@ -3102,7 +3482,7 @@
           },
           "occurred_at": {
             "type": "string",
-            "default": "2026-12-26T02:37:21.488Z",
+            "default": "2026-12-27T22:29:16.123Z",
             "format": "date-time"
           }
         },
@@ -3168,6 +3548,98 @@
         },
         "required": ["accountId", "name"]
       },
+      "DebitCardAccountSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "default": ""
+          },
+          "type": {
+            "type": "string",
+            "default": "bank"
+          }
+        },
+        "required": ["id", "name", "type"]
+      },
+      "DebitCardResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "default": ""
+          },
+          "last4": {
+            "type": "string",
+            "nullable": true,
+            "default": null
+          },
+          "createdAt": {
+            "type": "string",
+            "default": "",
+            "format": "date-time"
+          },
+          "account": {
+            "nullable": true,
+            "default": null,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DebitCardAccountSummaryDto"
+              }
+            ]
+          },
+          "accountId": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          }
+        },
+        "required": ["id", "name", "last4", "createdAt", "account", "accountId"]
+      },
+      "PaginatedDebitCardResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DebitCardResponseDto"
+            }
+          },
+          "total": {
+            "type": "number",
+            "default": 1,
+            "example": 42
+          },
+          "page": {
+            "type": "number",
+            "default": 1,
+            "example": 1
+          },
+          "pageSize": {
+            "type": "number",
+            "default": 1,
+            "example": 15
+          },
+          "totalPages": {
+            "type": "number",
+            "default": 1,
+            "example": 3
+          }
+        },
+        "required": ["items", "total", "page", "pageSize", "totalPages"]
+      },
       "UpdateDebitCardDto": {
         "type": "object",
         "properties": {
@@ -3184,6 +3656,22 @@
             "pattern": "^\\d{4}$"
           }
         }
+      },
+      "DeleteDebitCardResponseDto": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "default": true,
+            "example": true
+          },
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          }
+        },
+        "required": ["deleted", "id"]
       },
       "CreateCreditCardDto": {
         "type": "object",
@@ -3226,6 +3714,196 @@
           }
         },
         "required": ["name", "creditLimit", "statementDay", "dueDay"]
+      },
+      "CreditCardPaymentAccountSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "default": ""
+          },
+          "type": {
+            "type": "string",
+            "default": "bank"
+          }
+        },
+        "required": ["id", "name", "type"]
+      },
+      "CreditCardResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "accountId": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "default": null
+          },
+          "type": {
+            "type": "string",
+            "default": "credit_card",
+            "example": "credit_card"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          },
+          "last4": {
+            "type": "string",
+            "nullable": true,
+            "default": null
+          },
+          "creditLimit": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "statementDay": {
+            "type": "number",
+            "default": 1
+          },
+          "dueDay": {
+            "type": "number",
+            "default": 1
+          },
+          "paymentAccountId": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "format": "uuid"
+          },
+          "paymentAccount": {
+            "nullable": true,
+            "default": null,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreditCardPaymentAccountSummaryDto"
+              }
+            ]
+          },
+          "openingBalance": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "openingBalanceDate": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "format": "date-time"
+          },
+          "outstandingDebt": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "availableCredit": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          }
+        },
+        "required": [
+          "id",
+          "accountId",
+          "name",
+          "type",
+          "isActive",
+          "last4",
+          "creditLimit",
+          "statementDay",
+          "dueDay",
+          "paymentAccountId",
+          "paymentAccount",
+          "openingBalance",
+          "openingBalanceDate",
+          "outstandingDebt",
+          "availableCredit"
+        ]
+      },
+      "CreditCardPurchasesRangeItemResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "default": ""
+          },
+          "statementDay": {
+            "type": "number",
+            "default": 1
+          },
+          "dueDay": {
+            "type": "number",
+            "default": 1
+          },
+          "creditLimit": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "startDate": {
+            "type": "string",
+            "default": "",
+            "example": "2026-01-01"
+          },
+          "endDate": {
+            "type": "string",
+            "default": "",
+            "example": "2026-01-31"
+          },
+          "dueDate": {
+            "type": "string",
+            "default": "",
+            "example": "2026-02-15"
+          },
+          "totalSpent": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "outstandingDebt": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "availableCredit": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "statementDay",
+          "dueDay",
+          "creditLimit",
+          "startDate",
+          "endDate",
+          "dueDate",
+          "totalSpent",
+          "outstandingDebt",
+          "availableCredit"
+        ]
       },
       "UpdateCreditCardDto": {
         "type": "object",
@@ -3290,6 +3968,96 @@
         },
         "required": ["fromAccountId", "amount"]
       },
+      "TransferAccountSummaryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "default": ""
+          },
+          "type": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": ["id", "name", "type"]
+      },
+      "TransferResponseDto": {
+        "type": "object",
+        "properties": {
+          "transactionId": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "fromAccountId": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "toAccountId": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "string",
+            "default": "0.00",
+            "example": "100.00"
+          },
+          "fee": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "occurredAt": {
+            "type": "string",
+            "default": "",
+            "format": "date-time"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "default": null
+          },
+          "fromAccount": {
+            "nullable": true,
+            "default": null,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransferAccountSummaryDto"
+              }
+            ]
+          },
+          "toAccount": {
+            "nullable": true,
+            "default": null,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransferAccountSummaryDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "transactionId",
+          "fromAccountId",
+          "toAccountId",
+          "amount",
+          "fee",
+          "occurredAt",
+          "description",
+          "fromAccount",
+          "toAccount"
+        ]
+      },
       "ArchiveCreditCardResponseDto": {
         "type": "object",
         "properties": {
@@ -3352,6 +4120,39 @@
           }
         },
         "required": ["fromAccountId", "toAccountId", "amount"]
+      },
+      "PaginatedTransferResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransferResponseDto"
+            }
+          },
+          "total": {
+            "type": "number",
+            "default": 1,
+            "example": 42
+          },
+          "page": {
+            "type": "number",
+            "default": 1,
+            "example": 1
+          },
+          "pageSize": {
+            "type": "number",
+            "default": 1,
+            "example": 15
+          },
+          "totalPages": {
+            "type": "number",
+            "default": 1,
+            "example": 3
+          }
+        },
+        "required": ["items", "total", "page", "pageSize", "totalPages"]
       },
       "UpdateTransferDto": {
         "type": "object",
@@ -3543,6 +4344,576 @@
           }
         }
       },
+      "ReportPeriodResponseDto": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "default": "monthly",
+            "enum": ["monthly", "yearly", "custom"],
+            "type": "string"
+          },
+          "year": {
+            "type": "number"
+          },
+          "month": {
+            "type": "number"
+          },
+          "from": {
+            "type": "string",
+            "default": "",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "default": "",
+            "format": "date-time"
+          }
+        },
+        "required": ["type", "from", "to"]
+      },
+      "ReportCountsResponseDto": {
+        "type": "object",
+        "properties": {
+          "income": {
+            "type": "number",
+            "default": 0
+          },
+          "expenses": {
+            "type": "number",
+            "default": 0
+          },
+          "adjustments": {
+            "type": "number",
+            "default": 0
+          }
+        },
+        "required": ["income", "expenses", "adjustments"]
+      },
+      "ReportSummaryResponseDto": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "default": "",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "default": "",
+            "format": "date-time"
+          },
+          "income": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "expenses": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "transferFees": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "expensesIncludingTransferFees": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "net": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "adjustments": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "counts": {
+            "default": {
+              "income": 0,
+              "expenses": 0,
+              "adjustments": 0
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportCountsResponseDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "income",
+          "expenses",
+          "transferFees",
+          "expensesIncludingTransferFees",
+          "net",
+          "adjustments",
+          "counts"
+        ]
+      },
+      "ExpenseBreakdownItemResponseDto": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "format": "uuid"
+          },
+          "categoryName": {
+            "type": "string",
+            "default": ""
+          },
+          "totalAmount": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "count": {
+            "type": "number",
+            "default": 0
+          },
+          "isTransferFee": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": ["categoryId", "categoryName", "totalAmount", "count", "isTransferFee"]
+      },
+      "MonthlyReportResponseDto": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "default": {
+              "type": "monthly",
+              "from": "",
+              "to": ""
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportPeriodResponseDto"
+              }
+            ]
+          },
+          "summary": {
+            "default": {
+              "from": "",
+              "to": "",
+              "income": "0.00",
+              "expenses": "0.00",
+              "transferFees": "0.00",
+              "expensesIncludingTransferFees": "0.00",
+              "net": "0.00",
+              "adjustments": "0.00",
+              "counts": {
+                "income": 0,
+                "expenses": 0,
+                "adjustments": 0
+              }
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportSummaryResponseDto"
+              }
+            ]
+          },
+          "expensesByCategory": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseBreakdownItemResponseDto"
+            }
+          }
+        },
+        "required": ["period", "summary", "expensesByCategory"]
+      },
+      "MonthlySeriesItemResponseDto": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "default": "",
+            "example": "2026-01"
+          },
+          "income": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "expenses": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "transferFees": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "net": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          }
+        },
+        "required": ["month", "income", "expenses", "transferFees", "net"]
+      },
+      "YearlyReportResponseDto": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "default": {
+              "type": "monthly",
+              "from": "",
+              "to": ""
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportPeriodResponseDto"
+              }
+            ]
+          },
+          "summary": {
+            "default": {
+              "from": "",
+              "to": "",
+              "income": "0.00",
+              "expenses": "0.00",
+              "transferFees": "0.00",
+              "expensesIncludingTransferFees": "0.00",
+              "net": "0.00",
+              "adjustments": "0.00",
+              "counts": {
+                "income": 0,
+                "expenses": 0,
+                "adjustments": 0
+              }
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportSummaryResponseDto"
+              }
+            ]
+          },
+          "monthly": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonthlySeriesItemResponseDto"
+            }
+          },
+          "expensesByCategory": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseBreakdownItemResponseDto"
+            }
+          }
+        },
+        "required": ["period", "summary", "monthly", "expensesByCategory"]
+      },
+      "RangeReportResponseDto": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "default": {
+              "type": "monthly",
+              "from": "",
+              "to": ""
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportPeriodResponseDto"
+              }
+            ]
+          },
+          "summary": {
+            "default": {
+              "from": "",
+              "to": "",
+              "income": "0.00",
+              "expenses": "0.00",
+              "transferFees": "0.00",
+              "expensesIncludingTransferFees": "0.00",
+              "net": "0.00",
+              "adjustments": "0.00",
+              "counts": {
+                "income": 0,
+                "expenses": 0,
+                "adjustments": 0
+              }
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReportSummaryResponseDto"
+              }
+            ]
+          },
+          "expensesByCategory": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExpenseBreakdownItemResponseDto"
+            }
+          }
+        },
+        "required": ["period", "summary", "expensesByCategory"]
+      },
+      "AccountBalanceItemResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "default": ""
+          },
+          "type": {
+            "type": "string",
+            "default": ""
+          },
+          "openingBalance": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "openingBalanceDate": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "format": "date-time"
+          },
+          "movementsTotal": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "balance": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "outstandingDebt": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "example": "0.00"
+          },
+          "isActive": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "openingBalance",
+          "openingBalanceDate",
+          "movementsTotal",
+          "balance",
+          "outstandingDebt",
+          "isActive"
+        ]
+      },
+      "AccountBalancesTotalsResponseDto": {
+        "type": "object",
+        "properties": {
+          "assets": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "creditCardDebt": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "netWorth": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          }
+        },
+        "required": ["assets", "creditCardDebt", "netWorth"]
+      },
+      "AccountBalancesReportResponseDto": {
+        "type": "object",
+        "properties": {
+          "asOf": {
+            "type": "string",
+            "default": "",
+            "format": "date-time"
+          },
+          "accounts": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AccountBalanceItemResponseDto"
+            }
+          },
+          "totals": {
+            "default": {
+              "assets": "0.00",
+              "creditCardDebt": "0.00",
+              "netWorth": "0.00"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AccountBalancesTotalsResponseDto"
+              }
+            ]
+          }
+        },
+        "required": ["asOf", "accounts", "totals"]
+      },
+      "CreditCardReportItemResponseDto": {
+        "type": "object",
+        "properties": {
+          "accountId": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "default": ""
+          },
+          "last4": {
+            "type": "string",
+            "nullable": true,
+            "default": null
+          },
+          "creditLimit": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "outstandingDebt": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "availableCredit": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "statementDay": {
+            "type": "number",
+            "nullable": true,
+            "default": null
+          },
+          "dueDay": {
+            "type": "number",
+            "nullable": true,
+            "default": null
+          },
+          "paymentAccountId": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "accountId",
+          "name",
+          "last4",
+          "creditLimit",
+          "outstandingDebt",
+          "availableCredit",
+          "statementDay",
+          "dueDay",
+          "paymentAccountId"
+        ]
+      },
+      "CreditCardReportTotalsResponseDto": {
+        "type": "object",
+        "properties": {
+          "creditLimit": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "outstandingDebt": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "availableCredit": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          }
+        },
+        "required": ["creditLimit", "outstandingDebt", "availableCredit"]
+      },
+      "CreditCardReportResponseDto": {
+        "type": "object",
+        "properties": {
+          "cards": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreditCardReportItemResponseDto"
+            }
+          },
+          "totals": {
+            "default": {
+              "creditLimit": "0.00",
+              "outstandingDebt": "0.00",
+              "availableCredit": "0.00"
+            },
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CreditCardReportTotalsResponseDto"
+              }
+            ]
+          }
+        },
+        "required": ["cards", "totals"]
+      },
+      "CashFlowItemResponseDto": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "default": "01",
+            "example": "01"
+          },
+          "total_ingresos": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "total_egresos": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "total_fees": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "balance": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          }
+        },
+        "required": ["month", "total_ingresos", "total_egresos", "total_fees", "balance"]
+      },
       "CreateLoanDto": {
         "type": "object",
         "properties": {
@@ -3580,6 +4951,104 @@
         },
         "required": ["name", "direction", "principal", "startDate"]
       },
+      "LoanPaymentResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "loan_id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "amount": {
+            "type": "string",
+            "default": "0.00",
+            "example": "50.00"
+          },
+          "paid_at": {
+            "type": "string",
+            "default": "",
+            "format": "date-time"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true,
+            "default": null
+          }
+        },
+        "required": ["id", "loan_id", "amount", "paid_at", "note"]
+      },
+      "LoanResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "user_id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "default": ""
+          },
+          "direction": {
+            "default": "lent",
+            "enum": ["borrowed", "lent"],
+            "type": "string"
+          },
+          "principal": {
+            "type": "string",
+            "default": "0.00",
+            "example": "1000.00"
+          },
+          "interest_rate": {
+            "type": "string",
+            "default": "0",
+            "example": "0"
+          },
+          "start_date": {
+            "type": "string",
+            "default": "",
+            "format": "date-time"
+          },
+          "due_date": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "format": "date-time"
+          },
+          "status": {
+            "default": "active",
+            "enum": ["active", "paid"],
+            "type": "string"
+          },
+          "loan_payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LoanPaymentResponseDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "name",
+          "direction",
+          "principal",
+          "interest_rate",
+          "start_date",
+          "due_date",
+          "status"
+        ]
+      },
       "EditLoanDto": {
         "type": "object",
         "properties": {
@@ -3609,6 +5078,22 @@
             "enum": ["active", "paid"]
           }
         }
+      },
+      "DeleteLoanResponseDto": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "default": true,
+            "example": true
+          },
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          }
+        },
+        "required": ["deleted", "id"]
       },
       "AddPaymentDto": {
         "type": "object",
@@ -3670,6 +5155,47 @@
         },
         "required": ["title", "dueAt"]
       },
+      "ReminderResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "user_id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "default": ""
+          },
+          "amount": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "example": "50.00"
+          },
+          "due_at": {
+            "type": "string",
+            "default": "",
+            "format": "date-time"
+          },
+          "recurrence": {
+            "default": "none",
+            "enum": ["none", "monthly", "yearly"],
+            "type": "string"
+          },
+          "status": {
+            "default": "pending",
+            "enum": ["pending", "done"],
+            "type": "string"
+          }
+        },
+        "required": ["id", "user_id", "title", "amount", "due_at", "recurrence", "status"]
+      },
       "UpdateReminderDto": {
         "type": "object",
         "properties": {
@@ -3692,6 +5218,22 @@
             "enum": ["done", "pending"]
           }
         }
+      },
+      "DeleteReminderResponseDto": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "default": true,
+            "example": true
+          },
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          }
+        },
+        "required": ["deleted", "id"]
       },
       "CreateSavingDto": {
         "type": "object",
@@ -3716,6 +5258,42 @@
         },
         "required": ["name", "targetAmount"]
       },
+      "SavingResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "user_id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "default": ""
+          },
+          "target_amount": {
+            "type": "string",
+            "default": "0.00",
+            "example": "1000.00"
+          },
+          "current_amount": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "target_date": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "format": "date-time"
+          }
+        },
+        "required": ["id", "user_id", "name", "target_amount", "current_amount", "target_date"]
+      },
       "UpdateSavingDto": {
         "type": "object",
         "properties": {
@@ -3734,6 +5312,157 @@
             "type": "string"
           }
         }
+      },
+      "DeleteSavingResponseDto": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "default": true,
+            "example": true
+          },
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          }
+        },
+        "required": ["deleted", "id"]
+      },
+      "FinancialSummaryYearlyResponseDto": {
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "number",
+            "default": 2025
+          },
+          "totalEntries": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "totalExits": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "netBalance": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          }
+        },
+        "required": ["year", "totalEntries", "totalExits", "netBalance"]
+      },
+      "FinancialSummaryMonthlyResponseDto": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "number",
+            "default": 1
+          },
+          "year": {
+            "type": "number",
+            "default": 2025
+          },
+          "totalEntries": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "totalExits": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "netBalance": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          }
+        },
+        "required": ["month", "year", "totalEntries", "totalExits", "netBalance"]
+      },
+      "SpecialCategoryItemResponseDto": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "format": "uuid"
+          },
+          "categoryName": {
+            "type": "string",
+            "default": ""
+          },
+          "totalAmount": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          }
+        },
+        "required": ["categoryId", "categoryName", "totalAmount"]
+      },
+      "YearlyCategoriesResponseDto": {
+        "type": "object",
+        "properties": {
+          "incomes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpecialCategoryItemResponseDto"
+            }
+          },
+          "expenses": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpecialCategoryItemResponseDto"
+            }
+          }
+        },
+        "required": ["incomes", "expenses"]
+      },
+      "RecentTransactionResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "format": "uuid"
+          },
+          "type": {
+            "default": "income",
+            "enum": ["income", "expense"],
+            "type": "string"
+          },
+          "amount": {
+            "type": "string",
+            "default": "0.00",
+            "example": "0.00"
+          },
+          "category": {
+            "type": "string",
+            "default": ""
+          },
+          "date": {
+            "type": "string",
+            "default": "",
+            "example": "2025-01-01"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "default": null
+          },
+          "creditCard": {
+            "type": "string",
+            "nullable": true,
+            "default": null
+          }
+        },
+        "required": ["id", "type", "amount", "category", "date", "description", "creditCard"]
       },
       "Quote": {
         "type": "object",

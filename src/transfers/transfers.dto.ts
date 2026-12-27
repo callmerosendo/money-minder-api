@@ -1,3 +1,4 @@
+import { ApiProperty } from "@nestjs/swagger";
 import { Transform } from "class-transformer";
 import {
   IsBoolean,
@@ -8,7 +9,7 @@ import {
   IsUUID,
   MaxLength,
 } from "class-validator";
-import { PaginationDto } from "@/common/dto/pagination.dto";
+import { createPaginatedResponseDto, PaginationDto } from "@/common/dto/pagination.dto";
 import { IsMoney } from "@/common/validators/is-money.validator";
 
 const toStringValue = ({ value }: { value: unknown }) => {
@@ -108,3 +109,48 @@ export class DeleteTransferDto {
   @IsOptional()
   hard?: boolean = false;
 }
+
+export class TransferAccountSummaryDto {
+  @ApiProperty({ format: "uuid" })
+  id: string = "";
+
+  @ApiProperty()
+  name: string = "";
+
+  @ApiProperty()
+  type: string = "";
+}
+
+export class TransferResponseDto {
+  @ApiProperty({ format: "uuid" })
+  transactionId: string = "";
+
+  @ApiProperty({ format: "uuid" })
+  fromAccountId: string = "";
+
+  @ApiProperty({ format: "uuid" })
+  toAccountId: string = "";
+
+  @ApiProperty({ example: "100.00" })
+  amount: string = "0.00";
+
+  @ApiProperty({ example: "0.00" })
+  fee: string = "0.00";
+
+  @ApiProperty({ format: "date-time" })
+  occurredAt: string = "";
+
+  @ApiProperty({ nullable: true, type: String })
+  description: string | null = null;
+
+  @ApiProperty({ nullable: true, type: TransferAccountSummaryDto })
+  fromAccount: TransferAccountSummaryDto | null = null;
+
+  @ApiProperty({ nullable: true, type: TransferAccountSummaryDto })
+  toAccount: TransferAccountSummaryDto | null = null;
+}
+
+export const PaginatedTransferResponseDto = createPaginatedResponseDto(
+  TransferResponseDto,
+  "PaginatedTransferResponseDto",
+);
