@@ -45,14 +45,14 @@ export class AuthController {
 
   @Public()
   @Get("google")
-  @ApiOkResponse({ description: "Redirects to Google OAuth consent screen" })
+  @ApiExcludeEndpoint()
   async google(@Req() req: Request, @Res() res: Response) {
     return this.startOAuth("google", req, res);
   }
 
   @Public()
   @Get("github")
-  @ApiOkResponse({ description: "Redirects to GitHub OAuth consent screen" })
+  @ApiExcludeEndpoint()
   async github(@Req() req: Request, @Res() res: Response) {
     return this.startOAuth("github", req, res);
   }
