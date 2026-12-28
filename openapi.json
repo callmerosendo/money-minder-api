@@ -63,30 +63,6 @@
         "tags": ["Auth"]
       }
     },
-    "/api/v1/auth/google": {
-      "get": {
-        "operationId": "AuthController_google",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Redirects to Google OAuth consent screen"
-          }
-        },
-        "tags": ["Auth"]
-      }
-    },
-    "/api/v1/auth/github": {
-      "get": {
-        "operationId": "AuthController_github",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Redirects to GitHub OAuth consent screen"
-          }
-        },
-        "tags": ["Auth"]
-      }
-    },
     "/api/v1/users/me": {
       "get": {
         "operationId": "UsersController_getProfile",
@@ -3196,7 +3172,7 @@
           },
           "created_at": {
             "type": "string",
-            "default": "2026-12-27T22:29:16.113Z",
+            "default": "2026-12-28T20:34:12.956Z",
             "format": "date-time"
           },
           "oauth_accounts": {
@@ -3235,7 +3211,7 @@
           },
           "created_at": {
             "type": "string",
-            "default": "2026-12-27T22:29:16.114Z",
+            "default": "2026-12-28T20:34:12.959Z",
             "format": "date-time"
           }
         },
@@ -3362,7 +3338,7 @@
           },
           "created_at": {
             "type": "string",
-            "default": "2026-12-27T22:29:16.119Z",
+            "default": "2026-12-28T20:34:12.974Z",
             "format": "date-time"
           }
         },
@@ -3482,7 +3458,7 @@
           },
           "occurred_at": {
             "type": "string",
-            "default": "2026-12-27T22:29:16.123Z",
+            "default": "2026-12-28T20:34:12.987Z",
             "format": "date-time"
           }
         },
